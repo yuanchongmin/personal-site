@@ -38,6 +38,8 @@ mkdir -p "${SITE_DIR}"
 find "${SITE_DIR}" -mindepth 1 -maxdepth 1 -exec rm -rf {} +
 tar -xzf "${TARBALL}" -C "${SITE_DIR}"
 chown -R www-data:www-data "${SITE_DIR}" 2>/dev/null || chown -R nginx:nginx "${SITE_DIR}"
+find "${SITE_DIR}" -type d -exec chmod 755 {} +
+find "${SITE_DIR}" -type f -exec chmod 644 {} +
 
 cat > "${CONF_FILE}" <<'NGINX'
 server {
