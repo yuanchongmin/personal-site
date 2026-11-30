@@ -4,15 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>个人作品集 v2 · 设计系统与静态部署 · 袁崇闵</title>
-  <meta name="description" content="个人作品集 v2 案例：从信息架构、设计变量到响应式布局与 GitHub Pages 自动部署，纯静态、零运行时依赖。">
+  <meta name="description" content="个人作品集 v2 案例：从信息架构、设计变量到响应式布局与 Linux + Nginx 部署，纯静态、零运行时依赖。">
   <meta name="theme-color" content="#f3f0e8">
   <meta property="og:type" content="article">
   <meta property="og:title" content="个人作品集 v2 · 把求职信息组织成一条叙事">
-  <meta property="og:description" content="设计系统、响应式布局、可访问性与 GitHub Pages 部署过程。">
-  <meta property="og:url" content="https://yuanchongmin.github.io/personal-site/work/portfolio.html">
-  <meta property="og:image" content="https://yuanchongmin.github.io/personal-site/assets/og.png">
+  <meta property="og:description" content="设计系统、响应式布局、可访问性与 Linux + Nginx 部署过程。">
+  <meta property="og:url" content="http://119.91.220.77/work/portfolio.html">
+  <meta property="og:image" content="http://119.91.220.77/assets/og.png">
   <meta property="og:locale" content="zh_CN">
-  <link rel="canonical" href="https://yuanchongmin.github.io/personal-site/work/portfolio.html">
+  <link rel="canonical" href="http://119.91.220.77/work/portfolio.html">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <script>
     (function () {
@@ -77,13 +77,13 @@
         <h1 id="top">个人作品集 v2<br><span>让信息先于装饰。</span></h1>
         <p class="case-lead">
           一个为求职而做的静态网站：用一条清晰的叙事串起项目、能力和联系方式，
-          同时把“无构建、零依赖、可部署到 GitHub Pages”作为硬约束。
+          同时把“无构建、零依赖、可部署到 Linux + Nginx”作为硬约束。
         </p>
         <dl class="case-meta">
           <div><dt>时间</dt><dd>2026.11</dd></div>
           <div><dt>类型</dt><dd>个人项目 / 作品集</dd></div>
           <div><dt>我的角色</dt><dd>信息架构 · 视觉 · 前端实现</dd></div>
-          <div><dt>技术</dt><dd>HTML · CSS · Vanilla JS</dd></div>
+          <div><dt>技术</dt><dd>HTML · CSS · Vanilla JS · Nginx</dd></div>
         </dl>
         <figure class="case-cover">
           <img src="../assets/portfolio-cover.png" width="1440" height="900" alt="个人作品集首页截图，米白背景、大字号标题与橙色姓名海报">
@@ -188,18 +188,20 @@
           <section id="deploy">
             <h2>04 / 部署</h2>
             <p>
-              站点是纯静态文件，所以部署不需要构建产物。仓库里放了一个 GitHub Actions 工作流：
-              推送到 <code>main</code> 后自动打包并发布到 GitHub Pages；也可以在仓库设置里选择
-              “Deploy from a branch”，直接使用根目录。
+              站点是纯静态文件，所以部署不需要构建产物。最终部署在
+              <strong>Ubuntu 24.04 云服务器 + Nginx</strong> 上，目录为
+              <code>/var/www/personal-site</code>。
             </p>
             <ol>
-              <li>在 GitHub 新建空仓库，把本地仓库推到 <code>main</code>。</li>
-              <li>打开 <strong>Settings → Pages</strong>，Source 选择 <strong>GitHub Actions</strong>。</li>
-              <li>等待第一次工作流完成，访问 <code>https://&lt;用户名&gt;.github.io/&lt;仓库名&gt;/</code>。</li>
+              <li>在云服务器安装 Nginx，创建站点目录并解压静态文件。</li>
+              <li>配置 <code>server</code>：<code>root /var/www/personal-site</code>、
+                <code>try_files $uri $uri/ =404</code>、404 页面与静态资源缓存。</li>
+              <li>执行 <code>nginx -t</code> 检查语法，<code>systemctl reload nginx</code> 生效。</li>
+              <li>浏览器访问 <code>http://119.91.220.77/</code> 验证。</li>
             </ol>
             <p>
-              因为所有资源都使用相对路径，仓库名不需要和域名一致；换到 Netlify、Cloudflare Pages
-              或校园服务器时，也不需要改页面代码。
+              因为所有资源都使用相对路径，站点既能放在服务器根目录，也能放进子目录；
+              更新时重新上传文件或 <code>git pull</code>，再刷新 Nginx 即可。
             </p>
             <div class="case-cta">
               <p>这个站就是作品本身。<span>可以直接查看首页、简历页和另一个案例。</span></p>
