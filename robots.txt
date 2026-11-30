@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yuanchongmin.github.io/personal-site/sitemap.xml
+Sitemap: http://119.91.220.77/sitemap.xml
