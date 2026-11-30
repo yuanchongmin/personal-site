@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yuanchongmin.github.io/personal-site/sitemap.xml

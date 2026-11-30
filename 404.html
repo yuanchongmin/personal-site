@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>页面走丢了 · 袁崇闵</title>
+  <meta name="description" content="你访问的页面不存在。回到袁崇闵的个人作品集首页。">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#f3f0e8">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("theme");
+        if (t === "dark" || t === "light") document.documentElement.dataset.theme = t;
+      } catch (e) {}
+      document.documentElement.classList.add("js");
+    })();
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="site-header" data-header>
+    <div class="shell header-inner">
+      <a class="brand" href="index.html" aria-label="袁崇闵 · 返回首页">
+        <span class="brand-mark" aria-hidden="true">袁</span>
+        <span class="brand-text">
+          <strong>袁崇闵</strong>
+          <small>YUAN CHONGMIN</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="site-nav" aria-label="主导航">
+        <a href="index.html#work">项目</a>
+        <a href="index.html#about">关于</a>
+        <a href="index.html#experience">经历</a>
+        <a href="resume.html">简历</a>
+        <a href="index.html#contact">联系</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色模式">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+        <a class="btn btn--ghost btn--sm" href="assets/resume.pdf" download>下载简历 <span class="mono">PDF</span></a>
+        <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="打开导航菜单">
+          <span class="bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="error-page">
+    <div class="shell error-inner">
+      <p class="error-code" aria-hidden="true">404</p>
+      <h1>这条链接没有通向任何页面。</h1>
+      <p>可能是地址写错了，或者页面已经搬家。回到首页，或者直接看看我最近在做的项目。</p>
+      <div class="error-actions">
+        <a class="btn btn--primary" href="index.html">回到首页</a>
+        <a class="btn btn--ghost" href="index.html#work">查看项目</a>
+        <a class="btn btn--ghost" href="resume.html">打开简历</a>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <p>© <span data-year>2026</span> 袁崇闵 · 四川传媒学院</p>
+      <ul class="footer-links">
+        <li><a href="index.html">首页</a></li>
+        <li><a href="index.html#contact">联系</a></li>
+      </ul>
+    </div>
+  </footer>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>

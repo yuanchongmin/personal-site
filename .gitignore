@@ -1,0 +1,19 @@
+# OS 垃圾文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 编辑器
+.vscode/
+.idea/
+*.swp
+*.code-workspace
+
+# 依赖与构建产物（本站为纯静态，通常不需要）
+node_modules/
+dist/
+_site/
+*.log
+
+# 本地截图 / 浏览器临时配置
+.tmp-edge*/

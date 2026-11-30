@@ -1,0 +1,2758 @@
+<!--pnid:HubCP0StHLAPIJLocUQY3p--><!DOCTYPE html><!--pnid:RLcDmMp6I9oZi6Cx9v3glN-->
+<html data-page-node-id="Wq6OAaIjYqFz1zSXSKuH2g" lang="zh-CN"><!--pnid:tBLRzoXB1skWw4Rabgx4O1-->
+<head data-page-node-id="pBQBLosO80uGs638b5707V"><!--pnid:N85TTLcvJ5yanNed7cfWQ9-->
+
+<meta data-page-node-id="GFV7GO1GIc726PDQoXZPC5" charset="utf-8"><!--pnid:nZfi8IsHOod6lO1UAgRAmu-->
+<meta data-page-node-id="qNzWZN4ogSEr83AleyjAtQ" name="viewport" content="width=device-width,initial-scale=1"><!--pnid:wd208ZRHGTCX8gRbkLPeQX-->
+<title>残响 / ECHO — 可玩原型 v0.2</title><!--pnid:UBzVl2p5Rie2xH5DH4zrtg-->
+<style data-page-node-id="ZUVWXJF1STZMlBjMJCW93K" data-pnid-children="PoGwJhynesqRHbGbcNbepS">
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#141518;
+  font-family:"PingFang SC","Microsoft YaHei","Source Han Sans SC",-apple-system,sans-serif;
+  color:#e6e2d8;-webkit-font-smoothing:antialiased;user-select:none}
+canvas{display:block;position:absolute;inset:0;cursor:crosshair}
+
+#ui{position:absolute;inset:0;display:none;overflow-y:auto;
+  background:rgba(10,11,13,.93);backdrop-filter:blur(3px);z-index:20}
+#ui.on{display:block}
+.screen{max-width:940px;margin:0 auto;padding:56px 34px 80px}
+
+h1.title{font-size:60px;line-height:1;letter-spacing:.02em;font-weight:700}
+h1.title small{display:block;font-size:15px;letter-spacing:.42em;color:#8d8578;
+  font-weight:400;margin-top:14px;letter-spacing:.36em}
+.sub{color:#9a9285;margin-top:20px;font-size:15px;line-height:1.85;max-width:640px}
+.rule{height:3px;width:120px;background:#a8261c;margin:26px 0 30px}
+
+h2.sec{font-size:14px;letter-spacing:.2em;color:#8d8578;font-weight:400;
+  margin:36px 0 14px;border-bottom:1px solid #2c2e33;padding-bottom:9px}
+
+.btn{display:inline-block;padding:13px 30px;border:1px solid #4a4d55;border-radius:6px;
+  background:#1e2025;color:#e6e2d8;font-size:15px;cursor:pointer;margin:8px 10px 8px 0;
+  transition:.14s;font-family:inherit}
+.btn:hover{background:#2a2d33;border-color:#6d717b}
+.btn.pri{background:#8f2119;border-color:#c0352a}
+.btn.pri:hover{background:#a8261c}
+.btn:disabled{opacity:.32;cursor:not-allowed}
+.btn:disabled:hover{background:#1e2025;border-color:#4a4d55}
+
+.kv{display:flex;justify-content:space-between;padding:9px 0;border-bottom:1px solid #24262a;
+  font-size:14px}
+.kv span:first-child{color:#9a9285}
+.kv b{font-weight:600}
+.pos{color:#5fbf7f}.neg{color:#cf5a4a}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:12px;margin-top:6px}
+.card{border:1px solid #33363d;border-radius:8px;padding:15px 16px;background:#1a1c21;
+  cursor:pointer;transition:.14s}
+.card:hover{border-color:#6d717b;background:#20232a}
+.card.locked{opacity:.42;cursor:not-allowed}
+.card.locked:hover{border-color:#33363d;background:#1a1c21}
+.card h3{font-size:15px;font-weight:600;margin-bottom:5px}
+.card .d{font-size:12.5px;color:#8d8578;line-height:1.6;min-height:34px}
+.card .cost{font-size:12.5px;color:#c9a227;margin-top:9px}
+.card .lv{float:right;font-size:12px;color:#8d8578}
+.tagline{color:#6f685d;font-size:12.5px;margin-top:10px;line-height:1.7}
+.log{background:#17181c;border:1px solid #2a2c31;border-radius:8px;padding:14px 18px;
+  font-size:13.5px;line-height:1.9;color:#a89f92;max-height:230px;overflow-y:auto}
+.log .hi{color:#e6e2d8}
+.log .g{color:#5fbf7f}.log .r{color:#cf5a4a}.log .y{color:#c9a227}
+.hint{font-size:12.5px;color:#6f685d;margin-top:16px;line-height:1.9}
+.hint b{color:#a89f92;font-weight:600}
+kbd{display:inline-block;padding:1px 7px;border:1px solid #3d4048;border-radius:4px;
+  background:#22242a;font-size:11.5px;font-family:inherit;color:#c9c3b7}
+
+#inv{position:absolute;right:24px;top:96px;width:300px;display:none;z-index:10;
+  background:rgba(16,17,20,.94);border:1px solid #34373e;border-radius:10px;padding:16px 18px}
+#inv.on{display:block}
+#inv h3{font-size:13px;letter-spacing:.16em;color:#8d8578;font-weight:400;margin-bottom:12px}
+.irow{display:flex;justify-content:space-between;align-items:center;padding:7px 0;
+  border-bottom:1px solid #24262a;font-size:13.5px}
+.irow .n{color:#d8d2c6}
+.irow .w{color:#7d7669;font-size:12px;margin-left:8px}
+.drop{font-size:11.5px;color:#9a6a5a;cursor:pointer;padding:2px 8px;border:1px solid #3d3230;
+  border-radius:4px}
+.drop:hover{color:#cf5a4a;border-color:#7a3a30}
+.empty{color:#5f5a52;font-size:13px;padding:10px 0}
+#flash{position:absolute;inset:0;background:#b0261c;opacity:0;pointer-events:none;z-index:5}
+#toast{position:absolute;left:50%;bottom:104px;transform:translateX(-50%);z-index:9;
+  display:flex;flex-direction:column;align-items:center;gap:5px;pointer-events:none}
+.tmsg{background:rgba(16,17,20,.86);border:1px solid #34373e;border-radius:6px;
+  padding:6px 15px;font-size:13px;color:#cfc8ba}
+</style><!--pnid:oibLhvGkxJthPCSEvTqrWL-->
+</head><!--pnid:VIP68GNlOpv7UEsc8uUQtg-->
+<body data-page-node-id="UbfxKESQeGzexrUyQTEbgh"><!--pnid:1nphKEWzhm52vobW7ZYn64-->
+<canvas data-page-node-id="W9XA0Ydp1RGrgvRWMfHkaO" id="cv"></canvas><!--pnid:7Pd0mAoeVVJLfVmMYF6YvA-->
+<div data-page-node-id="krFZqG1s3qC6bSVYrPKcV1" id="flash"></div><!--pnid:Cc6DxVbjYCXmZYpqAL2Orr-->
+<div data-page-node-id="fPKFq3i3HQkByQTKXDGR4Z" id="toast"></div><!--pnid:6lyF58FrqtKwqXrqo9tKsz-->
+<div data-page-node-id="QNxQXV7WCHS7R5Rbs2pcpk" id="inv"></div><!--pnid:9mVK7WLXsyG2WFMrUQY9ZM-->
+<div data-page-node-id="kAC9dCgvjlYIgcycMG5IzY" id="ui"></div><!--pnid:YGqiqLMXv3U78SsTspHUKx-->
+<script data-page-node-id="1aqVnDfD6p6DVqism8toJV" data-pnid-children="YnAUkYcUagm2Wlq1G6j3wH">
+"use strict";
+
+/* ============================================================
+   残响 / ECHO — 可玩原型
+   基于《残响_GDD_v0.1》第一章「锈城」
+   ============================================================ */
+
+/* ---------- 画布 ---------- */
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const uiEl = document.getElementById('ui');
+const invEl = document.getElementById('inv');
+const toastEl = document.getElementById('toast');
+const flashEl = document.getElementById('flash');
+
+let VW = 0, VH = 0, DPR = 1;
+function resize() {
+  DPR = Math.min(2, window.devicePixelRatio || 1);
+  VW = window.innerWidth; VH = window.innerHeight;
+  cv.width = Math.floor(VW * DPR); cv.height = Math.floor(VH * DPR);
+  cv.style.width = VW + 'px'; cv.style.height = VH + 'px';
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+  ctx.imageSmoothingEnabled = true;
+}
+window.addEventListener('resize', resize);
+
+/* ---------- 地图常量 ---------- */
+const TS = 48;
+const MW = 78, MH = 58;
+const WPX = MW * TS, HPX = MH * TS;
+const ZOOM = 1.45;   /* 世界→屏幕缩放：让角色在实际尺寸下能看清 */
+
+/* 地块类型 */
+const T_GROUND = 0, T_WALL = 1, T_FLOOR = 2, T_PROP = 3, T_ROAD = 4;
+
+/* ---------- 工具 ---------- */
+const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
+const lerp = (a, b, t) => a + (b - a) * t;
+const dist = (a, b, c, d) => Math.hypot(a - c, b - d);
+const dist2 = (a, b, c, d) => (a - c) * (a - c) + (b - d) * (b - d);
+const rand = (a, b) => a + Math.random() * (b - a);
+const rint = (a, b) => Math.floor(rand(a, b + 1));
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+const TAU = Math.PI * 2;
+
+function mulberry32(seed) {
+  let a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/* ---------- 音效（WebAudio 合成，无外部资源） ---------- */
+let actx = null;
+function initAudio() {
+  if (actx) return;
+  try { actx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { actx = null; }
+}
+function tone(f0, f1, dur, type, vol) {
+  if (G.muted || !actx || actx.state === 'suspended') return;
+  const t = actx.currentTime;
+  const o = actx.createOscillator(), g = actx.createGain();
+  o.type = type || 'square';
+  o.frequency.setValueAtTime(f0, t);
+  if (f1 !== f0) o.frequency.exponentialRampToValueAtTime(Math.max(20, f1), t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(vol || 0.06, t + 0.006);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g); g.connect(actx.destination);
+  o.start(t); o.stop(t + dur + 0.02);
+}
+function noise(dur, vol, lp) {
+  if (G.muted || !actx || actx.state === 'suspended') return;
+  const t = actx.currentTime;
+  const n = Math.floor(actx.sampleRate * dur);
+  const buf = actx.createBuffer(1, n, actx.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const s = actx.createBufferSource(); s.buffer = buf;
+  const g = actx.createGain(); g.gain.value = vol || 0.08;
+  const f = actx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = lp || 1600;
+  s.connect(f); f.connect(g); g.connect(actx.destination); s.start(t);
+}
+const SFX = {
+  pistol: () => { tone(420, 90, 0.09, 'square', 0.05); noise(0.09, 0.06, 3000); },
+  shotgun: () => { tone(240, 60, 0.17, 'sawtooth', 0.06); noise(0.2, 0.11, 2200); },
+  melee: () => { noise(0.07, 0.05, 900); tone(180, 110, 0.06, 'triangle', 0.04); },
+  reload: () => { noise(0.05, 0.035, 1400); setTimeout(() => noise(0.05, 0.035, 1100), 130); },
+  hit: () => { noise(0.05, 0.045, 700); },
+  crit: () => { tone(980, 1320, 0.07, 'square', 0.035); },
+  kill: () => { tone(150, 45, 0.2, 'sawtooth', 0.045); noise(0.15, 0.05, 600); },
+  loot: () => { tone(760, 1180, 0.1, 'sine', 0.045); },
+  hurt: () => { tone(180, 70, 0.24, 'sawtooth', 0.075); },
+  scream: () => { tone(680, 300, 0.42, 'sawtooth', 0.05); },
+  howl: () => { tone(320, 900, 0.5, 'sine', 0.05); },
+  boom: () => { noise(0.42, 0.16, 700); tone(120, 35, 0.4, 'sawtooth', 0.07); },
+  levelup: () => { tone(520, 780, 0.13, 'sine', 0.055); setTimeout(() => tone(780, 1040, 0.19, 'sine', 0.055), 120); },
+  extract: () => { tone(440, 660, 0.14, 'sine', 0.05); setTimeout(() => tone(660, 880, 0.22, 'sine', 0.05), 130); },
+  dryfire: () => { noise(0.04, 0.05, 2400); }
+};
+
+/* ---------- 输入 ---------- */
+const keys = Object.create(null);
+const mouse = { x: 0, y: 0, down: false };
+let pressed = Object.create(null);
+
+window.addEventListener('keydown', e => {
+  const k = e.key.length === 1 ? e.key.toLowerCase() : e.key.toLowerCase();
+  if (!keys[k]) pressed[k] = true;
+  keys[k] = true;
+  if (['w', 'a', 's', 'd', ' ', 'tab', 'r', 'e', 'f'].includes(k)) e.preventDefault();
+  initAudio();
+});
+window.addEventListener('keyup', e => { keys[e.key.toLowerCase()] = false; });
+window.addEventListener('blur', () => { for (const k in keys) keys[k] = false; mouse.down = false; });
+
+cv.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+cv.addEventListener('mousedown', e => { if (e.button === 0) mouse.down = true; initAudio(); });
+window.addEventListener('mouseup', e => { if (e.button === 0) mouse.down = false; });
+cv.addEventListener('contextmenu', e => e.preventDefault());
+window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+function consume(k) { const v = !!pressed[k]; pressed[k] = false; return v; }
+function clearPressed() { for (const k in pressed) pressed[k] = false; }
+
+/* ---------- DOM 辅助 ---------- */
+function showUI(html) { uiEl.innerHTML = html; uiEl.classList.add('on'); }
+function hideUI() { uiEl.classList.remove('on'); uiEl.innerHTML = ''; }
+
+let toasts = [];
+function toast(msg, color) {
+  toasts.push({ msg, color, t: 0, life: 2.2 });
+  if (toasts.length > 4) toasts.shift();
+  renderToasts();
+}
+function renderToasts() {
+  toastEl.innerHTML = toasts.map(t =>
+    `<div class="tmsg" style="${t.color ? 'color:' + t.color : ''};opacity:${clamp(1 - (t.t / t.life) * 0.9, 0, 1)}">${t.msg}</div>`
+  ).join('');
+}
+function flash(alpha) {
+  flashEl.style.opacity = alpha;
+  setTimeout(() => { flashEl.style.opacity = 0; }, 90);
+}
+function fmtW(kg) { return kg.toFixed(1) + 'kg'; }
+
+/* ============================================================
+   内容数据层
+   ============================================================ */
+
+/* ---------- 物资 ---------- */
+const ITEMS = {
+  ammo9:    { name: '9mm 弹药',  w: 0.02, val: 1,  kind: 'keep' },
+  shell:    { name: '霰弹',      w: 0.06, val: 2,  kind: 'keep' },
+  medkit:   { name: '医疗包',    w: 1.5,  val: 16, kind: 'keep', use: 'heal' },
+  serum:    { name: '血清',      w: 0.4,  val: 34, kind: 'keep', use: 'cure' },
+  scrap:    { name: '通用废料',  w: 2.0,  val: 9,  kind: 'res' },
+  parts:    { name: '电子元件',  w: 1.0,  val: 15, kind: 'res' },
+  concrete: { name: '建材',      w: 5.0,  val: 13, kind: 'res' },
+  food:     { name: '压缩口粮',  w: 0.5,  val: 7,  kind: 'res' },
+  water:    { name: '净水',      w: 1.0,  val: 6,  kind: 'res' }
+};
+
+/* ---------- 武器 ---------- */
+const WEAPONS = {
+  crowbar: { id: 'crowbar', name: '撬棍',      type: 'melee', dmg: 52, rate: 0.52, range: 68, arc: 1.8, stam: 13, noise: 70 },
+  pistol:  { id: 'pistol',  name: '手枪 M9',   type: 'gun',   dmg: 33, rate: 0.19, mag: 12, ammo: 'ammo9',
+             spread: 0.05, speed: 1300, reload: 1.25, noise: 430, range: 900, pellets: 1 },
+  shotgun: { id: 'shotgun', name: '霰弹枪 M870', type: 'gun', dmg: 15, rate: 0.82, mag: 6, ammo: 'shell',
+             spread: 0.21, speed: 1100, reload: 1.95, noise: 900, range: 440, pellets: 8 }
+};
+const WEAPON_ORDER = ['crowbar', 'pistol', 'shotgun'];
+
+/* ---------- 丧尸 ---------- */
+const ZTYPES = {
+  walker:   { key: 'walker',   name: '游荡者', hp: 120, spd: 38,  r: 15, dmg: 9,  atk: 1.05, sight: 300, color: '#6f7d5e', xp: 8,  infect: 0.18 },
+  runner:   { key: 'runner',   name: '狂奔者', hp: 70,  spd: 118, r: 13, dmg: 8,  atk: 0.80, sight: 370, color: '#a8642f', xp: 11, infect: 0.14 },
+  howler:   { key: 'howler',   name: '嘶吼者', hp: 90,  spd: 40,  r: 15, dmg: 5,  atk: 1.5,  sight: 340, color: '#7a6a9a', xp: 24, infect: 0.10, howl: true },
+  bloater:  { key: 'bloater',  name: '肿胀者', hp: 200, spd: 28,  r: 19, dmg: 11, atk: 1.6,  sight: 240, color: '#8a8f4a', xp: 26, infect: 0.14, boom: true },
+  carapace: { key: 'carapace', name: '甲壳者', hp: 340, spd: 32,  r: 18, dmg: 15, atk: 1.25, sight: 290, color: '#6a6f78', xp: 32, infect: 0.10, armor: true },
+  lurker:   { key: 'lurker',   name: '潜伏者', hp: 150, spd: 34,  r: 15, dmg: 20, atk: 1.15, sight: 160, color: '#5a5f52', xp: 28, infect: 0.24, lurk: true }
+};
+
+const BOSS = {
+  key: 'boss', name: '巨墙·碎骨者', hp: 950, spd: 44, r: 40, dmg: 30, atk: 1.5,
+  sight: 700, color: '#8f2a22', xp: 400, infect: 0.35, armor: true, boss: true
+};
+
+/* ---------- 铁穹士兵 ---------- */
+const HUMAN = {
+  name: '铁穹士兵', hp: 110, spd: 78, r: 14, dmg: 13, sight: 620, color: '#4a6fa5', xp: 40,
+  fireRate: 1.15, range: 560, spread: 0.08
+};
+
+/* ---------- 关卡（第一章：锈城） ---------- */
+const LEVELS = [
+  {
+    n: '1-1', name: '雨夜的立交桥', type: '清剿',
+    obj: { type: 'kill', need: 12 },
+    z: { walker: 12, runner: 3 }, containers: 8,
+    dark: 0.84, light: 520,
+    brief: '第一次出勤。雨把血腥味压下去了，但也把你的脚步声藏住了——互相的。',
+    tip: '游荡者听力极好。开枪会引来半条街的东西。'
+  },
+  {
+    n: '1-2', name: '便利店 24h', type: '搜刮',
+    obj: { type: 'loot', need: 26 },
+    z: { walker: 12, runner: 7, bloater: 2 }, containers: 18,
+    dark: 0.78, light: 470,
+    brief: '货架还满着。问题是你只有一双手和一个背包。',
+    tip: '按 Tab 打开背包，可以丢掉不想要的物资换取负重。'
+  },
+  {
+    n: '1-3', name: '仁和医院三层', type: '护送',
+    obj: { type: 'rescue' }, npc: '林医生',
+    z: { walker: 14, runner: 6, howler: 3, lurker: 4 }, containers: 14,
+    dark: 0.76, light: 420,
+    brief: '无线电里有个女声，一遍遍报着病房号。她说她还活着，但不确定还能撑多久。',
+    tip: '护送对象占 18kg 负重。嘶吼者不攻击你，但它会叫来一整层楼。'
+  },
+  {
+    n: '1-4', name: '地铁 4 号线', type: '断电',
+    obj: { type: 'sabotage' },
+    z: { walker: 16, runner: 7, lurker: 9, howler: 2 }, containers: 12,
+    dark: 0.955, light: 235,
+    brief: '隧道里全黑。启动配电室的电闸，照明恢复后才能找到出口。',
+    tip: '潜伏者贴着墙装尸体。注意地上那些"尸体"的胸口有没有起伏。'
+  },
+  {
+    n: '1-5', name: '警局军械库', type: '争夺',
+    obj: { type: 'loot', need: 34 }, humans: 8,
+    z: { walker: 16, runner: 8, carapace: 5, bloater: 2 }, containers: 20,
+    dark: 0.82, light: 480,
+    brief: '铁穹也盯上了这批军械。他们装备比你好，枪法比你准，而且不会跟你谈判。',
+    tip: '甲壳者正面免疫 85% 伤害，绕到背后打。'
+  },
+  {
+    n: '1-6', name: '中央广场', type: 'BOSS',
+    obj: { type: 'boss' }, boss: true, npc: '老周',
+    z: { walker: 18, runner: 10, carapace: 4 }, containers: 16,
+    dark: 0.85, light: 500,
+    brief: '广场中央有个东西在撞楼。它在找声音。别让它找到你。',
+    tip: '巨墙正面近乎无敌，只有后背裸露的脊柱能打出伤害。'
+  }
+];
+
+const NPCS = {
+  '林医生': { name: '林晚', title: '急诊科医生', build: 'clinic', w: 18, color: '#c9a3b8' },
+  '老周':   { name: '老周', title: '退役军工工程师', build: 'workshop', w: 18, color: '#b8a878' }
+};
+
+/* ---------- 天赋 ---------- */
+const PERKS = [
+  { id: 'tough',  name: '强健',     desc: '最大生命 +15' },
+  { id: 'brutal', name: '凶猛',     desc: '武器伤害 +12%' },
+  { id: 'pack',   name: '背负',     desc: '负重上限 +6kg' },
+  { id: 'swift',  name: '迅捷',     desc: '移动速度 +8%' },
+  { id: 'quick',  name: '快手',     desc: '装填速度 +20%' },
+  { id: 'armor',  name: '铁皮',     desc: '受到的伤害 -10%' },
+  { id: 'medic',  name: '医者',     desc: '医疗包效果 +50%' },
+  { id: 'blunt',  name: '钝器精通', desc: '近战伤害 +60%' },
+  { id: 'scav',   name: '拾荒者',   desc: '搜刮获得的物资量 +30%' },
+  { id: 'silent', name: '静音',     desc: '枪械噪音 -30%' }
+];
+
+/* ---------- 基地设施 ---------- */
+const BUILDINGS = [
+  { id: 'wall',     name: '围墙与哨塔', max: 3, cost: { concrete: 30 },                 desc: '加固基地防御，最大生命 +20' },
+  { id: 'stash',    name: '仓库',       max: 3, cost: { concrete: 22, scrap: 15 },       desc: '扩大储备，负重上限 +6kg' },
+  { id: 'clinic',   name: '医疗站',     max: 2, req: '林医生', cost: { concrete: 20, parts: 12 }, desc: '医疗效果 +50%，每关开始恢复 25% 生命' },
+  { id: 'workshop', name: '工坊',       max: 2, req: '老周',   cost: { parts: 24, scrap: 20 },     desc: '武器改装线，伤害 +18%' },
+  { id: 'power',    name: '发电站',     max: 2, cost: { parts: 18, scrap: 26 },          desc: '供电稳定，视野半径 +20%' },
+  { id: 'green',    name: '温室',       max: 2, cost: { food: 35, scrap: 18 },           desc: '稳定口粮，每关结束回复 30 生命' }
+];
+
+/* ---------- 全局状态 ---------- */
+const G = {
+  screen: 'title',
+  levelIdx: 0,
+  hp: 100, xp: 0, lvl: 1, perks: [],
+  inv: { ammo9: 60, shell: 0, medkit: 1, serum: 0 },
+  unlocked: { crowbar: true, pistol: true, shotgun: false },
+  slot: 1,
+  mag: { pistol: 12, shotgun: 0 },
+  build: {},
+  npcs: [],
+  infected: 0,
+  pendingPerks: null,
+  run: null,
+  store: {},
+  paused: false, muted: false, hitMark: 0, buildAllowed: false,
+  dmgDir: 0, dmgDirT: 0,
+  totalKills: 0, totalLoot: 0, totalSaved: 0
+};
+
+/* ---------- 背包操作 ---------- */
+function perkCount(id) { let n = 0; for (const p of G.perks) if (p === id) n++; return n; }
+
+function stats() {
+  const b = G.build;
+  return {
+    maxHp: 100 + 15 * perkCount('tough') + 20 * (b.wall || 0),
+    dmgMul: (1 + 0.12 * perkCount('brutal')) * (1 + 0.18 * (b.workshop || 0)),
+    cap: 60 + 6 * perkCount('pack') + 6 * (b.stash || 0),
+    spdMul: 1 + 0.08 * perkCount('swift'),
+    reloadMul: Math.max(0.4, 1 - 0.20 * perkCount('quick')),
+    defMul: Math.max(0.55, 1 - 0.10 * perkCount('armor')),
+    healMul: (1 + 0.5 * perkCount('medic')) * (1 + 0.5 * (b.clinic || 0)),
+    meleeMul: 1 + 0.6 * perkCount('blunt'),
+    lootMul: 1 + 0.3 * perkCount('scav'),
+    noiseMul: Math.max(0.3, 1 - 0.3 * perkCount('silent')),
+    lightMul: 1 + 0.20 * (b.power || 0)
+  };
+}
+
+function resWeight() {
+  let w = 0;
+  for (const id in G.inv) { if (ITEMS[id].kind === 'res') w += ITEMS[id].w * G.inv[id]; }
+  return w;
+}
+function invWeight() {
+  let w = 0;
+  for (const id in G.inv) { const n = G.inv[id]; if (n > 0) w += ITEMS[id].w * n; }
+  if (G.run && G.run.escort) w += G.run.escortKg;
+  return w;
+}
+function bagWeight() {
+  let w = 0;
+  for (const id in G.inv) { const n = G.inv[id]; if (n > 0) w += ITEMS[id].w * n; }
+  return w;
+}
+function invAdd(id, n) {
+  if (n <= 0) return 0;
+  const s = stats();
+  const room = s.cap - invWeight();
+  const maxN = Math.floor(room / ITEMS[id].w + 1e-6);
+  const add = Math.min(n, maxN);
+  if (add > 0) G.inv[id] = (G.inv[id] || 0) + add;
+  return add;
+}
+function invRemove(id, n) {
+  if (!G.inv[id]) return false;
+  if (G.inv[id] < n) return false;
+  G.inv[id] -= n;
+  if (G.inv[id] <= 0) delete G.inv[id];
+  return true;
+}
+function invCount(id) { return G.inv[id] || 0; }
+
+function xpNeed(lvl) { return 120 + (lvl - 1) * 95; }
+function gainXP(n) {
+  G.xp += n;
+  while (G.xp >= xpNeed(G.lvl)) {
+    G.xp -= xpNeed(G.lvl);
+    G.lvl++;
+    G.pendingPerks = (G.pendingPerks || 0) + 1;
+    SFX.levelup();
+  }
+}
+
+/* ============================================================
+   地图生成
+   ============================================================ */
+let GRID = null;
+
+function isSolidT(t) { return t === T_WALL || t === T_PROP; }
+
+function floodFrom(grid, sx, sy) {
+  const seen = new Uint8Array(MW * MH);
+  const st = [sy * MW + sx];
+  seen[sy * MW + sx] = 1;
+  const out = [];
+  while (st.length) {
+    const i = st.pop(); out.push(i);
+    const x = i % MW, y = (i - x) / MW;
+    if (x + 1 < MW && !seen[i + 1] && !isSolidT(grid[i + 1])) { seen[i + 1] = 1; st.push(i + 1); }
+    if (x - 1 >= 0 && !seen[i - 1] && !isSolidT(grid[i - 1])) { seen[i - 1] = 1; st.push(i - 1); }
+    if (y + 1 < MH && !seen[i + MW] && !isSolidT(grid[i + MW])) { seen[i + MW] = 1; st.push(i + MW); }
+    if (y - 1 >= 0 && !seen[i - MW] && !isSolidT(grid[i - MW])) { seen[i - MW] = 1; st.push(i - MW); }
+  }
+  return out;
+}
+
+function tryGenMap(rnd) {
+  const grid = new Uint8Array(MW * MH);
+  const road = new Uint8Array(MW * MH);
+
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+    const ry = (y % 22) < 3, rx = (x % 26) < 3;
+    if (ry || rx) { grid[y * MW + x] = T_ROAD; road[y * MW + x] = 1; }
+  }
+
+  const nearRoad = (x, y, w, h) => {
+    for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) {
+      if (i < 0 || j < 0 || i >= MW || j >= MH) return true;
+      if (road[j * MW + i]) return true;
+    }
+    return false;
+  };
+
+  const blds = [];
+  for (let attempt = 0; attempt < 260 && blds.length < 30; attempt++) {
+    const bw = rint2(rnd, 7, 15), bh = rint2(rnd, 6, 12);
+    const bx = rint2(rnd, 2, MW - bw - 3), by = rint2(rnd, 2, MH - bh - 3);
+    if (nearRoad(bx, by, bw, bh)) continue;
+    let bad = false;
+    for (const b of blds) {
+      if (bx < b.x + b.w + 2 && bx + bw + 2 > b.x && by < b.y + b.h + 2 && by + bh + 2 > b.y) { bad = true; break; }
+    }
+    if (bad) continue;
+    blds.push({ x: bx, y: by, w: bw, h: bh });
+  }
+  if (blds.length < 10) return null;
+
+  for (const b of blds) {
+    for (let j = b.y; j < b.y + b.h; j++) for (let i = b.x; i < b.x + b.w; i++) {
+      const edge = (i === b.x || i === b.x + b.w - 1 || j === b.y || j === b.y + b.h - 1);
+      grid[j * MW + i] = edge ? T_WALL : T_FLOOR;
+    }
+    const side = Math.floor(rnd() * 4);
+    const nd = 1 + Math.floor(rnd() * 2);
+    for (let k = 0; k < nd; k++) {
+      if (side === 0) grid[b.y * MW + (b.x + 1 + Math.floor(rnd() * (b.w - 2)))] = T_FLOOR;
+      else if (side === 1) grid[(b.y + b.h - 1) * MW + (b.x + 1 + Math.floor(rnd() * (b.w - 2)))] = T_FLOOR;
+      else if (side === 2) grid[(b.y + 1 + Math.floor(rnd() * (b.h - 2))) * MW + b.x] = T_FLOOR;
+      else grid[(b.y + 1 + Math.floor(rnd() * (b.h - 2))) * MW + b.x + b.w - 1] = T_FLOOR;
+    }
+    const np = 1 + Math.floor(rnd() * 4);
+    for (let k = 0; k < np; k++) {
+      const i = b.x + 1 + Math.floor(rnd() * (b.w - 2));
+      const j = b.y + 1 + Math.floor(rnd() * (b.h - 2));
+      if (grid[j * MW + i] === T_FLOOR) grid[j * MW + i] = T_PROP;
+    }
+  }
+
+  const clearOfWall = (x, y) => {
+    for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) {
+      const i = x + di, j = y + dj;
+      if (i < 0 || j < 0 || i >= MW || j >= MH) return false;
+      if (grid[j * MW + i] === T_WALL || grid[j * MW + i] === T_FLOOR) return false;
+    }
+    return true;
+  };
+  const propTiles = [];
+  for (let k = 0; k < 420; k++) {
+    const x = rint2(rnd, 2, MW - 3), y = rint2(rnd, 2, MH - 3);
+    if (!clearOfWall(x, y)) continue;
+    if (grid[y * MW + x] === T_GROUND || grid[y * MW + x] === T_ROAD) {
+      grid[y * MW + x] = T_PROP; propTiles.push(y * MW + x);
+      if (rnd() < 0.32 && x + 1 < MW - 1 && clearOfWall(x + 1, y)) {
+        grid[y * MW + x + 1] = T_PROP; propTiles.push(y * MW + x + 1);
+      }
+    }
+  }
+
+  let spawn = null;
+  for (let k = 0; k < 500; k++) {
+    const x = rint2(rnd, 3, MW - 4), y = rint2(rnd, 3, MH - 4);
+    if (isSolidT(grid[y * MW + x])) continue;
+    let clear = true;
+    for (let j = y - 1; j <= y + 1 && clear; j++) for (let i = x - 1; i <= x + 1; i++)
+      if (isSolidT(grid[j * MW + i])) { clear = false; break; }
+    if (!clear) continue;
+    spawn = { x, y }; break;
+  }
+  if (!spawn) return null;
+
+  const reach = floodFrom(grid, spawn.x, spawn.y);
+  if (reach.length < 1100) return null;
+
+  const spawnPX = spawn.x * TS + TS / 2, spawnPY = spawn.y * TS + TS / 2;
+  const reachable = reach.filter(i => {
+    const x = i % MW, y = (i - x) / MW;
+    return !isSolidT(grid[i]) && dist(x * TS, y * TS, spawnPX, spawnPY) > 380;
+  });
+
+  let exit = null, best = -1;
+  for (let k = 0; k < 140 && reachable.length; k++) {
+    const i = reachable[Math.floor(rnd() * reachable.length)];
+    const x = i % MW, y = (i - x) / MW;
+    const d = dist2(x * TS, y * TS, spawnPX, spawnPY);
+    if (d > best) { best = d; exit = { x, y }; }
+  }
+  if (!exit) return null;
+
+  const indoor = reachable.filter(i => grid[i] === T_FLOOR);
+  const outdoor = reachable.filter(i => grid[i] === T_GROUND || grid[i] === T_ROAD || grid[i] === T_FLOOR);
+  if (indoor.length < 30) return null;
+
+  const shuffle = arr => { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+  return {
+    grid, road, blds, spawn, exit,
+    indoor: shuffle(indoor),
+    outdoor: shuffle(outdoor)
+  };
+}
+
+const rint2 = (rnd, a, b) => a + Math.floor(rnd() * (b - a + 1));
+
+function fallbackMap() {
+  const grid = new Uint8Array(MW * MH), road = new Uint8Array(MW * MH);
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+    if ((y % 22) < 3 || (x % 26) < 3) { grid[y * MW + x] = T_ROAD; road[y * MW + x] = 1; }
+  }
+  const boxes = [[10, 8, 14, 10], [36, 8, 14, 10], [10, 32, 14, 10], [36, 32, 14, 10]];
+  for (const [bx, by, bw, bh] of boxes) {
+    for (let j = by; j < by + bh; j++) for (let i = bx; i < bx + bw; i++) {
+      const edge = (i === bx || i === bx + bw - 1 || j === by || j === by + bh - 1);
+      grid[j * MW + i] = edge ? T_WALL : T_FLOOR;
+    }
+    grid[by * MW + (bx + (bw >> 1))] = T_FLOOR;
+  }
+  const spawn = { x: 4, y: 4 }, exit = { x: MW - 5, y: MH - 5 };
+  const indoor = [], outdoor = [];
+  for (const i of floodFrom(grid, spawn.x, spawn.y)) {
+    const x = i % MW;
+    if (grid[i] === T_FLOOR) indoor.push(i); else outdoor.push(i);
+  }
+  return { grid, road, blds: [], spawn, exit, indoor, outdoor };
+}
+
+function makeMap(idx) {
+  for (let t = 0; t < 80; t++) {
+    const m = tryGenMap(mulberry32(4242 + idx * 7919 + t * 104729));
+    if (m) return m;
+  }
+  return fallbackMap();
+}
+
+/* ============================================================
+   碰撞
+   ============================================================ */
+function circleHits(x, y, r) {
+  const x0 = Math.floor((x - r) / TS), x1 = Math.floor((x + r) / TS);
+  const y0 = Math.floor((y - r) / TS), y1 = Math.floor((y + r) / TS);
+  for (let ty = y0; ty <= y1; ty++) for (let tx = x0; tx <= x1; tx++) {
+    if (tx < 0 || ty < 0 || tx >= MW || ty >= MH) return true;
+    if (!isSolidT(GRID[ty * MW + tx])) continue;
+    const cx = clamp(x, tx * TS, tx * TS + TS), cy = clamp(y, ty * TS, ty * TS + TS);
+    if ((x - cx) * (x - cx) + (y - cy) * (y - cy) < r * r) return true;
+  }
+  return false;
+}
+function moveEnt(e, dx, dy) {
+  if (dx) { e.x += dx; if (circleHits(e.x, e.y, e.r)) e.x -= dx; }
+  if (dy) { e.y += dy; if (circleHits(e.x, e.y, e.r)) e.y -= dy; }
+  e.x = clamp(e.x, e.r, WPX - e.r); e.y = clamp(e.y, e.r, HPX - e.r);
+}
+function los(x0, y0, x1, y1) {
+  const d = Math.hypot(x1 - x0, y1 - y0);
+  const steps = Math.min(26, Math.max(2, Math.ceil(d / 42)));
+  for (let i = 1; i < steps; i++) {
+    const t = i / steps, x = x0 + (x1 - x0) * t, y = y0 + (y1 - y0) * t;
+    const tx = Math.floor(x / TS), ty = Math.floor(y / TS);
+    if (tx < 0 || ty < 0 || tx >= MW || ty >= MH) return false;
+    if (isSolidT(GRID[ty * MW + tx])) return false;
+  }
+  return true;
+}
+function freeTileNear(grid, cand, px, py, minD) {
+  for (let k = 0; k < 60; k++) {
+    const i = cand[Math.floor(Math.random() * cand.length)];
+    if (i === undefined) return null;
+    const x = i % MW, y = (i - x) / MW;
+    if (dist(x * TS, y * TS, px, py) < minD) continue;
+    return { x: x * TS + TS / 2, y: y * TS + TS / 2, tx: x, ty: y };
+  }
+  return null;
+}
+
+/* ============================================================
+   关卡启动
+   ============================================================ */
+let R = null;
+
+function rollLoot(rnd, tier) {
+  const out = [];
+  const n = 1 + Math.floor(rnd() * (2 + tier * 0.6));
+  for (let i = 0; i < n; i++) {
+    const r = rnd();
+    let id;
+    if (r < 0.20) id = 'scrap';
+    else if (r < 0.36) id = 'concrete';
+    else if (r < 0.50) id = 'parts';
+    else if (r < 0.60) id = 'food';
+    else if (r < 0.68) id = 'water';
+    else if (r < 0.82) id = 'ammo9';
+    else if (r < 0.90) id = 'shell';
+    else if (r < 0.965) id = 'medkit';
+    else id = 'serum';
+    let cnt;
+    if (id === 'ammo9') cnt = 6 + Math.floor(rnd() * 9);
+    else if (id === 'shell') cnt = 2 + Math.floor(rnd() * 4);
+    else cnt = 1 + Math.floor(rnd() * 2);
+    out.push([id, cnt]);
+  }
+  return out;
+}
+
+function startLevel(idx) {
+  G.levelIdx = idx;
+  const def = LEVELS[idx];
+  const map = makeMap(idx);
+  GRID = map.grid;
+  const s = stats();
+  const sp = { x: map.spawn.x * TS + TS / 2, y: map.spawn.y * TS + TS / 2 };
+
+  R = {
+    def, map, grid: map.grid, road: map.road,
+    player: { x: sp.x, y: sp.y, r: 14, dir: 0, stam: 100, atkCd: 0, reloadT: 0, swing: 0, invuln: 0, muzzle: 0, phase: 0, moving: false },
+    cam: { x: sp.x, y: sp.y },
+    zombies: [], humans: [], bullets: [], items: [], clouds: [], parts: [], texts: [],
+    corpses: [],
+    containers: [], npcs: [], exit: { x: map.exit.x * TS + TS / 2, y: map.exit.y * TS + TS / 2, r: 86 },
+    gen: null, genActive: false,
+    time: 0, kills: 0, looted: 0, objDone: false, escort: null, escortKg: 0,
+    alertT: 0, pressure: 0, spawnT: 14, over: false, endT: 0, shakeT: 0, shake: 0,
+    hitFlash: 0, dark: def.dark, light: def.light,
+    ambushWarn: 0
+  };
+
+  const rnd = mulberry32(777 + idx * 131);
+
+  for (let i = 0; i < def.containers; i++) {
+    const cand = rnd() < 0.72 ? map.indoor : map.outdoor;
+    const p = freeTileNear(map.grid, cand, sp.x, sp.y, 260);
+    if (!p) continue;
+    const kinds = ['crate', 'shelf', 'locker', 'medbox', 'corpse'];
+    const kind = kinds[Math.floor(rnd() * kinds.length)];
+    R.containers.push({ x: p.x, y: p.y, kind, looted: false, loot: rollLoot(rnd, idx), r: 17, glow: 0 });
+  }
+
+  const counts = def.z;
+  for (const key in counts) {
+    for (let i = 0; i < counts[key]; i++) spawnZombie(key, map, sp);
+  }
+  if (def.boss) {
+    const p = freeTileNear(map.grid, map.outdoor, sp.x, sp.y, 900) || { x: R.exit.x, y: R.exit.y };
+    R.zombies.push(mkZombie(BOSS, p.x, p.y));
+  }
+  if (def.humans) {
+    for (let i = 0; i < def.humans; i++) {
+      const p = freeTileNear(map.grid, map.outdoor, sp.x, sp.y, 620);
+      if (!p) continue;
+      R.humans.push({ x: p.x, y: p.y, r: HUMAN.r, hp: HUMAN.hp, maxHp: HUMAN.hp, type: 'human',
+        name: HUMAN.name, cd: rand(0.6, 1.8), facing: 0, alive: true,
+        phase: rand(0, 6.28), moving: false, look: makeLook(Math.floor(Math.random() * 1e9), 'human') });
+    }
+  }
+  if (def.npc) {
+    const p = freeTileNear(map.grid, map.indoor, sp.x, sp.y, 900) || freeTileNear(map.grid, map.outdoor, sp.x, sp.y, 700);
+    if (p) {
+      const fam = def.npc === '林医生' ? 'doctor' : 'engineer';
+      const n = { x: p.x, y: p.y, r: 13, key: def.npc, data: NPCS[def.npc], following: false,
+        hp: 100, alive: true, phase: 0, moving: false, facing: rand(0, TAU),
+        look: makeLook(90210, fam) };
+      if (fam === 'doctor') { n.look.hairStyle = 2; n.look.hat = false; n.look.missingArm = false; }
+      else { n.look.hat = true; n.look.hairStyle = 1; n.look.missingArm = false; }
+      R.npcs.push(n);
+    }
+  }
+  if (def.obj.type === 'sabotage') {
+    const p = freeTileNear(map.grid, map.indoor, sp.x, sp.y, 700) || freeTileNear(map.grid, map.outdoor, sp.x, sp.y, 600);
+    if (p) R.gen = { x: p.x, y: p.y, r: 22 };
+  }
+
+  G.hp = Math.min(G.hp, s.maxHp);
+  if ((G.build.clinic || 0) > 0) G.hp = Math.min(s.maxHp, G.hp + s.maxHp * 0.25);
+  G.hp = Math.max(G.hp, 1);
+  if (G.levelIdx > 0) {
+    const have = invCount('ammo9') + (G.mag.pistol || 0);
+    if (have < 12) {
+      G.inv.ammo9 = (G.inv.ammo9 || 0) + (12 - have);
+      toast('安全屋补给：9mm ×' + (12 - have), '#c9a227');
+    }
+  }
+  G.run = R;
+  updateInvUI();
+}
+
+function spawnZombie(key, map, sp) {
+  const p = freeTileNear(map.grid, map.outdoor, sp.x, sp.y, 620);
+  if (!p) return;
+  R.zombies.push(mkZombie(ZTYPES[key], p.x, p.y));
+}
+function mkZombie(t, x, y) {
+  const z = {
+    x, y, r: t.r, hp: t.hp, maxHp: t.hp, type: t.key, def: t, name: t.name,
+    facing: rand(0, TAU), cd: rand(0.2, 1.2), alive: true,
+    aggro: false, alert: 0, tx: x, ty: y, state: 'idle', stateT: 0,
+    howlCd: rand(1, 3), armor: !!t.armor, boss: !!t.boss, hitT: 0, phase: rand(0, 6.28),
+    moving: false, dieT: 0
+  };
+  z.look = makeLook(Math.floor(Math.random() * 1e9), z.type);
+  /* 变异成因体现在体型上：强壮者更宽，病弱者更瘦 */
+  if (z.type === 'bloater') { z.look.shoulder *= 1.34; z.look.bulk *= 1.5; }
+  if (z.type === 'carapace') { z.look.shoulder *= 1.16; z.look.bulk *= 1.22; }
+  if (z.type === 'runner') { z.look.shoulder *= 0.86; z.look.bulk *= 0.84; }
+  if (z.type === 'howler') { z.look.shoulder *= 1.06; }
+  if (z.type === 'lurker') { z.look.shoulder *= 0.94; z.look.missingArm = false; }
+  if (z.type === 'boss') { z.look.shoulder *= 1.32; z.look.bulk *= 1.9; z.look.headMul *= 0.95; }
+  return z;
+}
+
+/* ============================================================
+   噪音 / 感知
+   ============================================================ */
+function noiseEvent(x, y, radius) {
+  for (const z of R.zombies) {
+    if (!z.alive) continue;
+    if (dist(z.x, z.y, x, y) < radius) {
+      z.aggro = true; z.tx = x; z.ty = y; z.alert = Math.max(z.alert, 7);
+    }
+  }
+  for (const h of R.humans) {
+    if (h.alive && dist(h.x, h.y, x, y) < radius * 1.4) h.alert = 7;
+  }
+}
+function spawnAlertRing(x, y, r, color) { R.parts.push({ kind: 'ring', x, y, r: 8, rm: r, life: 0.65, t: 0, color }); }
+
+/* ============================================================
+   伤害
+   ============================================================ */
+function damageZombie(z, dmg, dirX, dirY, isMelee) {
+  if (!z.alive) return 0;
+  let d = dmg;
+  const fl = dirX * Math.cos(z.facing) + dirY * Math.sin(z.facing);
+  const rear = fl < -0.35;
+  if (z.armor) {
+    if (fl > 0.30) d *= 0.30;
+    else if (rear) d *= z.boss ? 1.8 : 1.6;
+  }
+  if (z.type === 'boss') d = Math.max(isMelee ? 6 : 3, d);
+  z.hp -= d;
+  z.hitT = 0.12;
+  z.aggro = true; z.tx = R.player.x; z.ty = R.player.y; z.alert = 8;
+  if (!z.boss) moveEnt(z, dirX * (isMelee ? 20 : 8), dirY * (isMelee ? 20 : 8));
+  bloodAt(z.x, z.y, dirX, dirY, isMelee ? 9 : 5);
+  R.texts.push({ x: z.x, y: z.y - z.r - 6, v: Math.round(d), t: 0, life: 0.7, crit: false, weak: z.armor && rear });
+  R.hitMark = 0.10;
+  if (z.armor && rear) { R.hitMark = 0.18; SFX.crit(); }
+  if (z.hp <= 0) killZombie(z);
+  return d;
+}
+function killZombie(z) {
+  z.alive = false;
+  z.dieT = 0.42;
+  R.kills++;
+  G.totalKills++;
+  gainXP(z.def.xp);
+  SFX.kill();
+  bloodAt(z.x, z.y, 0, -1, 26);
+  R.corpses.push(mkCorpse(z));
+  if (R.corpses.length > 90) R.corpses.shift();
+  for (let i = 0; i < (z.boss ? 3 : 1); i++) {
+    const rnd = Math.random;
+    const drops = ['ammo9', 'scrap', 'medkit', 'parts', 'shell'];
+    if (rnd() < 0.55) {
+      const id = drops[Math.floor(rnd() * drops.length)];
+      const n = id === 'ammo9' ? 3 + Math.floor(rnd() * 6) : 1;
+      R.items.push({ x: z.x + rand(-16, 16), y: z.y + rand(-16, 16), id, n, t: 0 });
+    }
+  }
+  if (z.def.boom) {
+    R.clouds.push({ x: z.x, y: z.y, r: 14, rm: 96, life: 9, dps: 15 });
+    SFX.boom();
+    R.shake = 9; R.shakeT = 0.4;
+    if (dist(R.player.x, R.player.y, z.x, z.y) < 120) hurtPlayer(24, z.x, z.y);
+  }
+  if (z.boss) {
+    R.shake = 16; R.shakeT = 0.7;
+    gainXP(0);
+  }
+}
+function hurtPlayer(dmg, sx, sy) {
+  const p = R.player;
+  if (p.invuln > 0) return;
+  const s = stats();
+  const d = dmg * s.defMul;
+  G.hp -= d;
+  p.invuln = 0.45;
+  R.hitFlash = 0.35;
+  R.shake = Math.min(14, 3 + d * 0.2); R.shakeT = 0.25;
+  SFX.hurt();
+  R.dmgDir = Math.atan2(sy - p.y, sx - p.x); R.dmgDirT = 0.85;
+  flash(clamp(d / 70, 0.08, 0.5));
+  R.texts.push({ x: p.x, y: p.y - 26, v: -Math.round(d), t: 0, life: 0.8, hurt: true });
+  if (G.hp <= 0) { G.hp = 0; endLevel(false); }
+}
+function bloodAt(x, y, dx, dy, n) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.atan2(dy, dx) + rand(-0.9, 0.9);
+    const sp = rand(40, 210);
+    R.parts.push({ kind: 'blood', x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, t: 0, life: rand(0.25, 0.6), r: rand(1.5, 3.6) });
+  }
+}
+
+/* ============================================================
+   交互
+   ============================================================ */
+function trySwitch(slot) {
+  const id = WEAPON_ORDER[slot];
+  if (!G.unlocked[id]) { toast('还没有这件装备', '#cf5a4a'); return; }
+  if (G.slot === slot) return;
+  G.slot = slot;
+  R.player.reloadT = 0;
+  R.player.atkCd = 0.12;
+  tone(600, 760, 0.06, 'sine', 0.03);
+}
+function startReload(wid, w) { R.player.reloadT = w.reload * stats().reloadMul; SFX.reload(); }
+function finishReload(wid, w) {
+  const need = w.mag - G.mag[wid];
+  const have = invCount(w.ammo);
+  const take = Math.min(need, have);
+  if (take > 0) { invRemove(w.ammo, take); G.mag[wid] += take; }
+}
+function doShoot(wid, w) {
+  const p = R.player, s = stats();
+  G.mag[wid]--;
+  p.atkCd = w.rate; p.muzzle = 0.055;
+  if (wid === 'shotgun') { SFX.shotgun(); R.shake = 4; R.shakeT = 0.13; } else SFX.pistol();
+  noiseEvent(p.x, p.y, w.noise * s.noiseMul);
+  const n = w.pellets || 1;
+  for (let i = 0; i < n; i++) {
+    const a = p.dir + rand(-w.spread, w.spread) * (n > 1 ? 1 : 0.45);
+    R.bullets.push({
+      x: p.x + Math.cos(p.dir) * 18, y: p.y + Math.sin(p.dir) * 18,
+      vx: Math.cos(a) * w.speed, vy: Math.sin(a) * w.speed,
+      dmg: w.dmg * s.dmgMul, life: (w.range || 900) / w.speed, friendly: true
+    });
+  }
+}
+function doMelee(w) {
+  const p = R.player, s = stats();
+  if (p.stam < w.stam) { p.atkCd = 0.32; SFX.dryfire(); return; }
+  p.stam -= w.stam;
+  p.stamCd = 0.7;
+  p.swing = 0.17; p.atkCd = w.rate;
+  SFX.melee();
+  noiseEvent(p.x, p.y, w.noise);
+  const dmgBase = w.dmg * s.meleeMul * s.dmgMul;
+  const dx = Math.cos(p.dir), dy = Math.sin(p.dir);
+  for (const z of R.zombies) {
+    if (!z.alive) continue;
+    if (dist(p.x, p.y, z.x, z.y) > w.range + z.r) continue;
+    if (!los(p.x, p.y, z.x, z.y)) continue;
+    let a = Math.atan2(z.y - p.y, z.x - p.x) - p.dir;
+    a = Math.atan2(Math.sin(a), Math.cos(a));
+    if (Math.abs(a) > w.arc / 2) continue;
+    damageZombie(z, dmgBase, dx, dy, true);
+  }
+  for (const h of R.humans) {
+    if (!h.alive) continue;
+    if (dist(p.x, p.y, h.x, h.y) > w.range + h.r) continue;
+    let a = Math.atan2(h.y - p.y, h.x - p.x) - p.dir;
+    a = Math.atan2(Math.sin(a), Math.cos(a));
+    if (Math.abs(a) > w.arc / 2) continue;
+    h.hp -= dmgBase; h.hitT = 0.12; damageHuman(h);
+  }
+  R.parts.push({ kind: 'swing', x: p.x, y: p.y, a: p.dir, r: w.range, t: 0, life: 0.16 });
+}
+function damageHuman(h) {
+  if (h.hp > 0) return;
+  h.alive = false;
+  gainXP(HUMAN.xp);
+  SFX.kill();
+  bloodAt(h.x, h.y, 0, -1, 14);
+  for (let i = 0; i < 2; i++) R.items.push({ x: h.x + rand(-14, 14), y: h.y + rand(-14, 14), id: 'ammo9', n: 5 + rint(0, 7), t: 0 });
+  if (Math.random() < 0.5) R.items.push({ x: h.x, y: h.y, id: 'shell', n: rint(2, 4), t: 0 });
+}
+function pickNpc(n) {
+  if (n.following) return;
+  const s = stats();
+  if (invWeight() + n.data.w > s.cap) {
+    toast('负重不足，无法护送（需要 ' + n.data.w + 'kg 空间）', '#cf5a4a');
+    return;
+  }
+  n.following = true;
+  R.escort = n; R.escortKg = n.data.w;
+  toast('已接应 ' + n.data.name + '（' + n.data.title + '）负重 +' + n.data.w + 'kg', '#c9a3b8');
+  SFX.extract();
+  if (n.data.build) toast('回到基地后可建造：' + (n.data.build === 'clinic' ? '医疗站' : '工坊'), '#5fbf7f');
+}
+function lootContainer(c) {
+  if (c.looted) return;
+  c.looted = true;
+  const s = stats();
+  const got = [];
+  let full = false;
+  for (const [id, n] of c.loot) {
+    const cnt = Math.max(1, Math.round(n * (ITEMS[id].kind === 'res' ? s.lootMul : 1)));
+    const add = invAdd(id, cnt);
+    if (add > 0) { got.push(ITEMS[id].name + '×' + add); gainXP(Math.round(ITEMS[id].val * add * 0.7)); }
+    else full = true;
+  }
+  if (got.length) { toast('搜刮到 ' + got.join('、'), '#c9a227'); SFX.loot(); }
+  if (full) toast('负重已满，有东西带不走', '#cf5a4a');
+  if (!got.length && !full) toast('空的', '#7d7669');
+  c.glow = 0.5;
+}
+function useBestHeal() {
+  const s = stats();
+  let used = false;
+  if (G.infected > 0 && invCount('serum') > 0) {
+    invRemove('serum', 1); G.infected = 0;
+    toast('注射血清——高烧退了。', '#5fbf7f'); used = true;
+  } else if (G.hp < s.maxHp - 0.5 && invCount('medkit') > 0) {
+    invRemove('medkit', 1);
+    G.hp = Math.min(s.maxHp, G.hp + 45 * s.healMul);
+    toast('使用医疗包', '#5fbf7f'); used = true;
+  }
+  if (!used) toast('没有可用的医疗物资', '#7d7669');
+}
+function doInteract() {
+  const p = R.player, s = stats();
+  for (const c of R.containers) {
+    if (!c.looted && dist(p.x, p.y, c.x, c.y) < 46) { lootContainer(c); return; }
+  }
+  for (const n of R.npcs) {
+    if (!n.following && dist(p.x, p.y, n.x, n.y) < 62) { pickNpc(n); return; }
+  }
+  if (R.gen && !R.genActive && dist(p.x, p.y, R.gen.x, R.gen.y) < 78) {
+    R.genActive = true;
+    R.dark = Math.min(R.dark, 0.79); R.light = Math.max(R.light, 470);
+    SFX.extract(); R.parts.push({ kind: 'ring', x: R.gen.x, y: R.gen.y, r: 10, rm: 420, life: 0.9, t: 0, color: '#c9a227' });
+    toast('照明恢复。现在能找到出口了。', '#c9a227');
+    return;
+  }
+  if (dist(p.x, p.y, R.exit.x, R.exit.y) < R.exit.r) {
+    if (objProgress().done) {
+      if (R.escort && dist(R.escort.x, R.escort.y, p.x, p.y) > 340) {
+        toast('护送对象还没跟上 — 回去接她', '#cf5a4a');
+        return;
+      }
+      endLevel(true);
+    } else toast('目标未完成：' + objProgress().txt, '#cf5a4a');
+    return;
+  }
+}
+function objProgress() {
+  const o = R.def.obj;
+  if (o.type === 'kill') {
+    const k = Math.min(R.kills, o.need);
+    return { txt: `清剿 ${k}/${o.need}`, done: R.kills >= o.need, pct: k / o.need };
+  }
+  if (o.type === 'loot') {
+    const w = resWeight();
+    return { txt: `带回资源 ${w.toFixed(1)}/${o.need} kg`, done: w >= o.need - 1e-6, pct: clamp(w / o.need, 0, 1) };
+  }
+  if (o.type === 'rescue') {
+    const ok = !!(R.escort && R.escort.following);
+    return { txt: ok ? '护送林医生抵达撤离点' : '找到并接应林医生', done: ok, pct: ok ? 1 : 0 };
+  }
+  if (o.type === 'sabotage')
+    return { txt: R.genActive ? '前往撤离点' : '到配电室启动电闸', done: R.genActive, pct: R.genActive ? 1 : 0 };
+  if (o.type === 'boss') {
+    const b = R.zombies.find(z => z.boss);
+    const ok = !b || !b.alive;
+    return { txt: ok ? '巨墙已倒。撤离。' : '击杀 巨墙·碎骨者', done: ok, pct: ok ? 1 : 0 };
+  }
+  return { txt: '', done: true, pct: 1 };
+}
+
+/* ============================================================
+   更新
+   ============================================================ */
+function updatePlayer(dt) {
+  const p = R.player, s = stats();
+  if (p.stamCd === undefined) p.stamCd = 0;
+  p.invuln = Math.max(0, p.invuln - dt);
+  p.atkCd = Math.max(0, p.atkCd - dt);
+  p.swing = Math.max(0, p.swing - dt);
+  p.muzzle = Math.max(0, p.muzzle - dt);
+
+  const wx = R.cam.x + (mouse.x - VW / 2) / ZOOM, wy = R.cam.y + (mouse.y - VH / 2) / ZOOM;
+  p.dir = Math.atan2(wy - p.y, wx - p.x);
+
+  if (consume('1')) trySwitch(0);
+  if (consume('2')) trySwitch(1);
+  if (consume('3')) trySwitch(2);
+  if (consume('f')) useBestHeal();
+
+  if (R.time < 3.6 && (mouse.down || consume(' '))) R.time = 3.6;
+
+  const wid = WEAPON_ORDER[G.slot], w = WEAPONS[wid];
+  if (p.reloadT > 0) {
+    p.reloadT -= dt;
+    if (p.reloadT <= 0) finishReload(wid, w);
+  } else if (consume('r') && w.type === 'gun' && G.mag[wid] < w.mag && invCount(w.ammo) > 0) {
+    startReload(wid, w);
+  }
+
+  let ax = 0, ay = 0;
+  if (keys['w']) ay--; if (keys['s']) ay++; if (keys['a']) ax--; if (keys['d']) ax++;
+  const mv = Math.hypot(ax, ay);
+  const loadPen = 1 - 0.45 * Math.min(1, invWeight() / s.cap);
+  const sprint = keys['shift'] && mv > 0 && p.stam > 4;
+  const spd = 176 * s.spdMul * loadPen * (sprint ? 1.42 : 1);
+  if (mv > 0) {
+    const px0 = p.x, py0 = p.y;
+    ax /= mv; ay /= mv;
+    moveEnt(p, ax * spd * dt, ay * spd * dt);
+    p.phase += Math.hypot(p.x - px0, p.y - py0) * 0.17;
+    p.moving = true;
+  } else {
+    p.moving = false;
+    p.phase += dt * 0.55;
+  }
+  if (sprint) { p.stam = Math.max(0, p.stam - 24 * dt); p.stamCd = 0.55; }
+  else { p.stamCd = Math.max(0, p.stamCd - dt); if (p.stamCd <= 0) p.stam = Math.min(100, p.stam + 17 * dt); }
+
+  if (mouse.down && p.atkCd <= 0 && p.reloadT <= 0) {
+    if (w.type === 'melee') doMelee(w);
+    else if (G.mag[wid] > 0) doShoot(wid, w);
+    else if (invCount(w.ammo) > 0) startReload(wid, w);
+    else { SFX.dryfire(); p.atkCd = 0.45; toast('没有 ' + ITEMS[w.ammo].name + ' 了 — 按 1 换近战', '#cf5a4a'); }
+  }
+  if (consume('e')) doInteract();
+
+  const k = 1 - Math.pow(0.00002, dt);
+  R.cam.x = lerp(R.cam.x, p.x + (wx - p.x) * 0.16, k);
+  R.cam.y = lerp(R.cam.y, p.y + (wy - p.y) * 0.16, k);
+}
+
+function attackPlayer(z) {
+  hurtPlayer(z.def.dmg, z.x, z.y);
+  if (z.def.infect && Math.random() < z.def.infect && G.infected <= 0) {
+    G.infected = 150;
+    toast('伤口在发烫……你被感染了。150 秒内注射血清，或立刻撤离。', '#cf5a4a');
+    SFX.scream();
+  }
+}
+function doHowl(z) {
+  SFX.howl();
+  R.parts.push({ kind: 'ring', x: z.x, y: z.y, r: 10, rm: 400, life: 0.85, t: 0, color: '#9a8ac0' });
+  for (const o of R.zombies) {
+    if (!o.alive || o === z) continue;
+    if (dist(o.x, o.y, z.x, z.y) < 780) { o.aggro = true; o.alert = Math.max(o.alert, 9); o.tx = R.player.x; o.ty = R.player.y; }
+  }
+  if ((R.howlMsgT || 0) <= 0) {
+    R.howlMsgT = 6;
+    toast('嘶吼者发出了信号——附近的东西都朝这边来了', '#9a8ac0');
+  }
+}
+
+function updateZombies(dt) {
+  const p = R.player;
+  R.howlMsgT = Math.max(0, (R.howlMsgT || 0) - dt);
+  for (const z of R.zombies) {
+    if (!z.alive) continue;
+    z.hitT = Math.max(0, z.hitT - dt);
+    z.cd = Math.max(0, z.cd - dt);
+    if (z.windup !== undefined) {
+      z.windup -= dt;
+      if (z.windup <= 0) {
+        delete z.windup;
+        if (dist(z.x, z.y, p.x, p.y) < z.r + p.r + 12 && los(z.x, z.y, p.x, p.y)) attackPlayer(z);
+        z.cd = z.def.atk;
+      }
+    }
+    if (z.alert > 0) z.alert -= dt;
+    z.detT = (z.detT || 0) - dt;
+    const pd = dist(z.x, z.y, p.x, p.y);
+
+    if (z.type === 'lurker' && z.state === 'lurk') {
+      if (pd < 132 && los(z.x, z.y, p.x, p.y)) {
+        z.state = 'lunge'; z.stateT = 1.5;
+        SFX.scream();
+        R.parts.push({ kind: 'ring', x: z.x, y: z.y, r: 6, rm: 80, life: 0.4, t: 0, color: '#c05a4a' });
+      }
+      continue;
+    }
+    if (z.state === 'lunge') { z.stateT -= dt; if (z.stateT <= 0) z.state = 'idle'; }
+
+    if (z.detT <= 0) {
+      z.detT = 0.13;
+      if (!z.aggro && pd < z.def.sight && los(z.x, z.y, p.x, p.y)) {
+        z.aggro = true; z.alert = 9; z.tx = p.x; z.ty = p.y;
+        if (z.def.howl) doHowl(z);
+      }
+    }
+    if (z.def.howl && z.aggro) {
+      z.howlCd -= dt;
+      if (z.howlCd <= 0) { z.howlCd = 5.5; doHowl(z); }
+    }
+    if (z.aggro && z.alert > 0) { z.tx = p.x; z.ty = p.y; }
+    if (z.alert <= 0) z.aggro = false;
+
+    let spdMul = 1;
+    if (z.boss) {
+      z.stateT -= dt;
+      if (z.state === 'idle') {
+        z.bossCd = (z.bossCd === undefined ? 6 : z.bossCd) - dt;
+        if (z.bossCd <= 0 && (z.aggro || pd < 640)) { z.state = 'tele'; z.stateT = 0.95; z.bossCd = 7.5; SFX.howl(); }
+      } else if (z.state === 'tele') {
+        z.facing = Math.atan2(p.y - z.y, p.x - z.x);
+        spdMul = 0;
+        if (z.stateT <= 0) {
+          z.state = 'charge'; z.stateT = 1.15;
+          z.cvx = Math.cos(z.facing) * 340; z.cvy = Math.sin(z.facing) * 340;
+        }
+      } else if (z.state === 'charge') {
+        const bx = z.x, by = z.y;
+        z.x += z.cvx * dt; z.y += z.cvy * dt;
+        if (circleHits(z.x, z.y, z.r)) {
+          z.x = bx; z.y = by; z.state = 'rec'; z.stateT = 1.1;
+          R.shake = 15; R.shakeT = 0.4; SFX.boom();
+          for (let i = 0; i < 16; i++) R.parts.push({ kind: 'blood', x: z.x, y: z.y, vx: rand(-160, 160), vy: rand(-160, 160), t: 0, life: 0.4, r: 2.5 });
+        } else if (dist(z.x, z.y, p.x, p.y) < z.r + p.r * 0.5 && p.invuln <= 0) {
+          hurtPlayer(44, z.x, z.y);
+        }
+        if (z.stateT <= 0 && z.state === 'charge') { z.state = 'rec'; z.stateT = 1.0; }
+        continue;
+      } else if (z.state === 'rec') {
+        spdMul = 0.3;
+        if (z.stateT <= 0) z.state = 'idle';
+      }
+    }
+
+    if (z.aggro || z.alert > 0) {
+      const dx = z.tx - z.x, dy = z.ty - z.y;
+      const d = Math.hypot(dx, dy) || 1;
+      z.facing = Math.atan2(dy, dx);
+      let sp = z.def.spd * spdMul;
+      if (z.windup !== undefined) sp = 0;
+      if (z.state === 'lunge') sp *= 3.1;
+      let sx = 0, sy = 0;
+      for (const o of R.zombies) {
+        if (o === z || !o.alive) continue;
+        const od2 = dist2(z.x, z.y, o.x, o.y);
+        if (od2 < 1100 && od2 > 0.01) { const dd = Math.sqrt(od2); sx += (z.x - o.x) / dd; sy += (z.y - o.y) / dd; }
+      }
+      const bx0 = z.x, by0 = z.y;
+      moveEnt(z, (dx / d * sp + sx * 26) * dt, (dy / d * sp + sy * 26) * dt);
+      const travel = Math.hypot(z.x - bx0, z.y - by0);
+      z.phase += travel * 0.16;
+      z.moving = travel > 0.35;
+      if (pd < z.r + p.r + 6 && z.cd <= 0 && z.windup === undefined) {
+        z.windup = z.type === 'bloater' ? 0.55 : (z.boss ? 0.45 : 0.34);
+      }
+    } else {
+      z.moving = false;
+    }
+  }
+}
+
+function updateHumans(dt) {
+  const p = R.player;
+  for (const h of R.humans) {
+    if (!h.alive) continue;
+    h.hitT = Math.max(0, (h.hitT || 0) - dt);
+    h.cd -= dt;
+    const d = dist(h.x, h.y, p.x, p.y);
+    const see = d < HUMAN.sight && los(h.x, h.y, p.x, p.y);
+    if (!see) continue;
+    h.facing = Math.atan2(p.y - h.y, p.x - h.x);
+    let mvx = 0, mvy = 0;
+    if (d > 410) { mvx = Math.cos(h.facing); mvy = Math.sin(h.facing); }
+    else if (d < 230) { mvx = -Math.cos(h.facing); mvy = -Math.sin(h.facing); }
+    else { mvx = Math.cos(h.facing + 1.5708) * 0.8; mvy = Math.sin(h.facing + 1.5708) * 0.8; }
+    const hx0 = h.x, hy0 = h.y;
+    moveEnt(h, mvx * HUMAN.spd * dt, mvy * HUMAN.spd * dt);
+    const hTravel = Math.hypot(h.x - hx0, h.y - hy0);
+    h.phase += hTravel * 0.16;
+    h.moving = hTravel > 0.3;
+    if (h.cd <= 0 && d < HUMAN.range) {
+      h.cd = HUMAN.fireRate * rand(0.75, 1.4);
+      const a = h.facing + rand(-HUMAN.spread, HUMAN.spread);
+      R.bullets.push({
+        x: h.x + Math.cos(a) * 16, y: h.y + Math.sin(a) * 16,
+        vx: Math.cos(a) * 980, vy: Math.sin(a) * 980, dmg: HUMAN.dmg, life: 0.72, friendly: false
+      });
+      noiseEvent(h.x, h.y, 320);
+      SFX.pistol();
+    }
+  }
+}
+
+function updateBullets(dt) {
+  for (let i = R.bullets.length - 1; i >= 0; i--) {
+    const b = R.bullets[i];
+    let dead = false;
+    for (let st = 0; st < 2 && !dead; st++) {
+      b.x += b.vx * dt / 2; b.y += b.vy * dt / 2;
+      const tx = Math.floor(b.x / TS), ty = Math.floor(b.y / TS);
+      if (tx < 0 || ty < 0 || tx >= MW || ty >= MH) { dead = true; break; }
+      if (isSolidT(GRID[ty * MW + tx])) {
+        for (let k = 0; k < 3; k++) R.parts.push({ kind: 'spark', x: b.x, y: b.y, vx: rand(-70, 70), vy: rand(-70, 70), t: 0, life: 0.18, r: 1.5 });
+        dead = true; break;
+      }
+      if (b.friendly) {
+        for (const z of R.zombies) {
+          if (!z.alive) continue;
+          if (dist2(b.x, b.y, z.x, z.y) < (z.r + 3) * (z.r + 3)) {
+            const dd = Math.hypot(b.vx, b.vy) || 1;
+            damageZombie(z, b.dmg, b.vx / dd, b.vy / dd, false);
+            dead = true; break;
+          }
+        }
+        if (!dead) for (const h of R.humans) {
+          if (!h.alive) continue;
+          if (dist2(b.x, b.y, h.x, h.y) < (h.r + 3) * (h.r + 3)) { h.hp -= b.dmg; h.hitT = 0.12; damageHuman(h); dead = true; break; }
+        }
+      } else {
+        if (dist2(b.x, b.y, R.player.x, R.player.y) < (R.player.r + 3) * (R.player.r + 3)) { hurtPlayer(b.dmg, b.x, b.y); dead = true; break; }
+      }
+    }
+    b.life -= dt;
+    if (dead || b.life <= 0) R.bullets.splice(i, 1);
+  }
+}
+
+function updateClouds(dt) {
+  const s = stats();
+  for (let i = R.clouds.length - 1; i >= 0; i--) {
+    const c = R.clouds[i];
+    c.life -= dt;
+    c.r = lerp(c.r, c.rm, dt * 2.4);
+    if (dist(R.player.x, R.player.y, c.x, c.y) < c.r) {
+      G.hp -= c.dps * dt * s.defMul;
+      R.hitFlash = Math.max(R.hitFlash, 0.2);
+      if (G.hp <= 0) { G.hp = 0; endLevel(false); return; }
+    }
+    if (c.life <= 0) R.clouds.splice(i, 1);
+  }
+}
+
+function updateItems(dt) {
+  const p = R.player;
+  for (let i = R.items.length - 1; i >= 0; i--) {
+    const it = R.items[i];
+    it.t += dt;
+    if (dist(p.x, p.y, it.x, it.y) < 30) {
+      const add = invAdd(it.id, it.n);
+      if (add > 0) {
+        R.texts.push({ x: p.x, y: p.y - 30, s: '+' + add + ' ' + ITEMS[it.id].name, t: 0, life: 1.0, loot: true });
+        SFX.loot();
+        if (add < it.n) toast('负重已满', '#cf5a4a');
+        it.n -= add;
+        if (it.n <= 0) R.items.splice(i, 1);
+      }
+    }
+  }
+}
+
+function updateParticles(dt) {
+  for (let i = R.parts.length - 1; i >= 0; i--) {
+    const q = R.parts[i];
+    q.t += dt;
+    if (q.kind === 'blood' || q.kind === 'spark') {
+      q.x += q.vx * dt; q.y += q.vy * dt;
+      q.vx *= 0.90; q.vy *= 0.90;
+    }
+    if (q.t >= q.life) R.parts.splice(i, 1);
+  }
+  if (R.parts.length > 900) R.parts.splice(0, R.parts.length - 900);
+
+  for (let i = R.texts.length - 1; i >= 0; i--) {
+    const t = R.texts[i];
+    t.t += dt; t.y -= 26 * dt;
+    if (t.t >= t.life) R.texts.splice(i, 1);
+  }
+  for (const c of R.corpses) if (c.t < 1) c.t += dt;
+  for (const z of R.zombies) if (!z.alive && z.dieT > 0) z.dieT = Math.max(0, z.dieT - dt);
+}
+
+function farTile(minD) {
+  const cand = R.map.outdoor;
+  for (let k = 0; k < 90; k++) {
+    const i = cand[Math.floor(Math.random() * cand.length)];
+    if (i === undefined) return null;
+    const x = i % MW, y = (i - x) / MW;
+    const wx = x * TS + TS / 2, wy = y * TS + TS / 2;
+    if (dist(wx, wy, R.player.x, R.player.y) < minD) continue;
+    if (!los(wx, wy, R.player.x, R.player.y)) return { x: wx, y: wy };
+  }
+  return null;
+}
+
+function updateSpawns(dt) {
+  R.spawnT -= dt;
+  if (R.spawnT <= 0) {
+    R.spawnT = Math.max(12, 20 - R.pressure * 1.1);
+    R.pressure = Math.min(5.5, R.pressure + 0.38);
+    const n = Math.min(5, 2 + Math.floor(R.pressure * 0.8));
+    const keys = Object.keys(R.def.z);
+    let placed = 0;
+    for (let i = 0; i < n; i++) {
+      const p = farTile(720);
+      if (!p) continue;
+      R.zombies.push(mkZombie(ZTYPES[keys[Math.floor(Math.random() * keys.length)]], p.x, p.y));
+      placed++;
+    }
+    if (placed) { R.ambushWarn = 3.2; toast('尸潮压力上升 — 有东西正在靠近', '#cf5a4a'); }
+  }
+  if (R.ambushWarn > 0) R.ambushWarn -= dt;
+}
+
+function updateNpcs(dt) {
+  const p = R.player;
+  for (const n of R.npcs) {
+    if (!n.following) continue;
+    n.cd = (n.cd || 0) - dt;
+    const d = dist(n.x, n.y, p.x, p.y);
+    if (d > 54) {
+      const a = Math.atan2(p.y - n.y, p.x - n.x);
+      const bx0 = n.x, by0 = n.y;
+      n.facing = a;
+      moveEnt(n, Math.cos(a) * (d > 240 ? 200 : 158) * dt, Math.sin(a) * (d > 240 ? 200 : 158) * dt);
+      n.phase += Math.hypot(n.x - bx0, n.y - by0) * 0.17;
+      n.moving = true;
+    } else {
+      n.moving = false;
+      n.facing = Math.atan2(p.y - n.y, p.x - n.x);
+    }
+  }
+}
+
+function updateInfection(dt) {
+  if (G.infected <= 0) return;
+  G.infected -= dt;
+  G.hp -= 0.6 * dt * stats().defMul;
+  R.hitFlash = Math.max(R.hitFlash, 0.10);
+  if (G.infected <= 0) { G.infected = 0; G.hp = 0; endLevel(false); }
+  if (G.hp <= 0) { G.hp = 0; endLevel(false); }
+}
+
+/* ============================================================
+   背包面板
+   ============================================================ */
+function toggleInv() {
+  const on = invEl.classList.toggle('on');
+  G.paused = on;
+  updateInvUI();
+}
+function updateInvUI() {
+  if (!R) { invEl.innerHTML = ''; return; }
+  const s = stats(), w = invWeight();
+  const ids = Object.keys(G.inv).filter(i => G.inv[i] > 0);
+  let rows = '';
+  for (const id of ids) {
+    const n = G.inv[id];
+    rows += '<div class="irow"><span class="n">' + ITEMS[id].name +
+      '<span class="w">×' + n + ' · ' + (ITEMS[id].w * n).toFixed(1) + 'kg</span></span>' +
+      '<span class="drop" onclick="dropItem(\'' + id + '\')">丢弃</span></div>';
+  }
+  if (!ids.length) rows = '<div class="empty">背包是空的</div>';
+  invEl.innerHTML = '<h3>背包 · ' + w.toFixed(1) + ' / ' + s.cap + ' kg</h3>' + rows +
+    '<div class="tagline">负重越高移动越慢。护送的活人同样占负重。资源类物资撤离后自动入库。</div>';
+}
+function dropItem(id) {
+  invRemove(id, 1);
+  toast('丢弃 1 × ' + ITEMS[id].name, '#7d7669');
+  updateInvUI();
+}
+
+/* ============================================================
+   绘制工具
+   ============================================================ */
+function rr(x, y, w, h, r) {
+  r = Math.min(r, w / 2, h / 2);
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r);
+  ctx.arcTo(x, y + h, x, y, r);
+  ctx.arcTo(x, y, x + w, y, r);
+  ctx.closePath();
+}
+function txt(s, x, y, size, color, align, weight) {
+  ctx.font = (weight || 400) + ' ' + size + 'px "PingFang SC","Microsoft YaHei",sans-serif';
+  ctx.fillStyle = color;
+  ctx.textAlign = align || 'left';
+  ctx.textBaseline = 'middle';
+  ctx.fillText(s, x, y);
+}
+const TILE_SHADE = [0, 0, 0, 1, 0, 2, 0, 0, 1, 0];
+
+/* ============================================================
+   角色渲染 · 程序化矢量人形
+   每个角色 = 体型 + 肤色 + 衣着 + 头发 + 破损 + 姿态 + 动画相位
+   ============================================================ */
+const PAL = {
+  walker:   { skin: ['#c2bda8', '#b6b19c', '#cdc8b4', '#aaa591'],
+              cloth: ['#78876a', '#85907a', '#6c7a5d', '#8d9a7a', '#647057'],
+              pant: ['#4c5344', '#565e4c', '#414739', '#5c6452'],
+              hair: ['#3a4034', '#454b3e', '#2f3529'] },
+  runner:   { skin: ['#c9ac8e', '#bd9d7e', '#d4b899', '#b09070'],
+              cloth: ['#a97442', '#9a6638', '#b8814c', '#8a5c30', '#b8885a'],
+              pant: ['#5a4636', '#664f3c', '#4d3b2d', '#6d5540'],
+              hair: ['#46341f', '#37281a', '#544026'] },
+  howler:   { skin: ['#c0b4cc', '#b5a8c2', '#cbbfD6', '#a99cb8'],
+              cloth: ['#8a7da4', '#9689b0', '#7d7096', '#a193bb'],
+              pant: ['#544d68', '#5e5674', '#49435a', '#665e7e'],
+              hair: ['#443c56', '#39324a', '#4f4664'] },
+  bloater:  { skin: ['#ccd08c', '#c0c47f', '#d7db9a', '#b4b873'],
+              cloth: ['#9ba35a', '#a6ad62', '#8d944f', '#b0b773'],
+              pant: ['#5e6338', '#6a7042', '#525730', '#747a4c'],
+              hair: ['#4a4e2a', '#3e4222', '#565b32'] },
+  carapace: { skin: ['#b0b7c0', '#a4abb4', '#bcc3cc', '#979ea7'],
+              cloth: ['#7c838d', '#868e98', '#71787f', '#9299a4'],
+              pant: ['#4e545d', '#585f68', '#434950', '#626971'],
+              hair: ['#3c424a', '#32383f', '#464c55'] },
+  lurker:   { skin: ['#a8ae9c', '#9ba191', '#b4baa8', '#8e9484'],
+              cloth: ['#666c5a', '#707764', '#5c6252', '#79806c'],
+              pant: ['#464c3e', '#515847', '#3c4236', '#5b6250'],
+              hair: ['#343a2c', '#2b3025', '#3d4433'] },
+  boss:     { skin: ['#c08a78', '#b47b6a', '#cc9986'],
+              cloth: ['#7a332b', '#8a3b32', '#662823'],
+              pant: ['#4a2420', '#562b26'],
+              hair: ['#3a201c', '#2c1714'] },
+  human:    { skin: ['#d2ab84', '#c39d76', '#dcb892', '#b6906a'],
+              cloth: ['#4f6484', '#58708f', '#456078', '#5f7a9c'],
+              pant: ['#38424f', '#414c5a', '#313a45'],
+              hair: ['#3a322c', '#2a2520', '#4a4038'] },
+  doctor:   { skin: ['#dcb892', '#d2ab84', '#e6c49e'],
+              cloth: ['#e0ddd4', '#eae7de', '#d4d1c8'],
+              pant: ['#4d5866', '#576271'],
+              hair: ['#3a322c', '#4a4038'] },
+  engineer: { skin: ['#c39d76', '#d2ab84'],
+              cloth: ['#c08648', '#ad7338', '#cf9455'],
+              pant: ['#4d5866', '#434d5a'],
+              hair: ['#6a6054', '#7a7064'] },
+  player:   { skin: ['#d2ab84', '#c39d76'],
+              cloth: ['#b0a894', '#a29a86', '#bdb5a0'],
+              pant: ['#4c5344', '#565e4c'],
+              hair: ['#3a322c'] }
+};
+const OUTLINE = '#131418';
+
+function makeLook(seed, family) {
+  const key = family + ':' + seed;
+  if (LOOK_CACHE.has(key)) return LOOK_CACHE.get(key);
+  const r = mulberry32((seed * 2654435761) >>> 0);
+  const p = PAL[family] || PAL.walker;
+  const pf = a => a[Math.floor(r() * a.length)];
+  const look = {
+    skin: pf(p.skin), cloth: pf(p.cloth), pant: pf(p.pant), hair: pf(p.hair),
+    shoulder: 0.86 + r() * 0.30,
+    bulk: 0.88 + r() * 0.28,
+    headMul: 0.92 + r() * 0.18,
+    hairStyle: Math.floor(r() * 3),
+    torn: r() < 0.45,
+    missingArm: r() < 0.13,
+    hat: r() < 0.22,
+    gore: r(),
+    decals: []
+  };
+  const nd = 2 + Math.floor(r() * 3);
+  for (let i = 0; i < nd; i++) look.decals.push({
+    x: (r() * 2 - 1) * 5, y: (r() * 2 - 1) * 6, rr: 1.3 + r() * 2.6
+  });
+  LOOK_CACHE.set(key, look);
+  if (LOOK_CACHE.size > 900) LOOK_CACHE.clear();
+  return look;
+}
+const LOOK_CACHE = new Map();
+
+function limb(x1, y1, x2, y2, r, fill) {
+  ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+  ctx.lineWidth = r * 2 + 2.2; ctx.strokeStyle = OUTLINE; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+  ctx.lineWidth = r * 2; ctx.strokeStyle = fill; ctx.stroke();
+}
+function oval(x, y, rx, ry, fill, rot, line) {
+  ctx.beginPath(); ctx.ellipse(x, y, Math.max(0.4, rx), Math.max(0.4, ry), rot || 0, 0, TAU);
+  ctx.fillStyle = fill; ctx.fill();
+  if (line !== 0) { ctx.lineWidth = line === undefined ? 1.6 : line; ctx.strokeStyle = OUTLINE; ctx.stroke(); }
+}
+
+/* 主渲染：调用前需已 translate 到实体位置并 rotate 到朝向
+   俯视人形 = 横向的大「肩」+ 叠在中间的小「头」+ 分居两侧的四肢 */
+function drawActor(o) {
+  const S = o.scale || 1, L = o.look, ph = o.phase || 0;
+  const pose = o.pose || 'reach';
+  const mv = o.moving ? 1 : 0.22;
+  const legSw = Math.sin(ph) * 4.8 * mv * S;
+  const armSw = Math.cos(ph) * 3.0 * mv * S;
+  const shW = 11.2 * S * L.shoulder;
+  const bk = L.bulk;
+  const hp = o.hpRatio === undefined ? 1 : o.hpRatio;
+
+  /* 腿与脚：压在身体下方，只向后露出 */
+  if (pose !== 'crawl') {
+    const limp = hp < 0.45 ? 1 : 0;
+    const drag = limp ? Math.max(0, -legSw) * 1.7 : 0;
+    limb(0.6 * S, -5.6 * S, -6.4 * S + legSw * 0.9, -5.4 * S, 3.3 * S * bk, L.pant);
+    limb(0.6 * S, 5.6 * S, -6.4 * S - legSw * 0.9 + drag, 5.4 * S * (1 + limp * 0.20), 3.3 * S * bk, L.pant);
+    oval(-6.4 * S + legSw * 0.9, -5.4 * S, 3.5 * S, 2.9 * S, '#2b2a26', 0, 0);
+    oval(-6.4 * S - legSw * 0.9 + drag, 5.4 * S * (1 + limp * 0.20), 3.5 * S, 2.9 * S, '#2b2a26', 0, 0);
+  }
+
+  /* 躯干：画面里最大的一块，横向展开成肩 */
+  oval(0, 0, 6.3 * S * bk, shW, L.cloth);
+  ctx.save();
+  ctx.globalAlpha = 0.28;
+  oval(0, -shW * 0.62, 4.4 * S * bk, shW * 0.30, '#0e1013', 0, 0);
+  oval(0, shW * 0.62, 4.4 * S * bk, shW * 0.30, '#0e1013', 0, 0);
+  ctx.restore();
+  ctx.save();
+  ctx.globalAlpha = 0.28;
+  oval(0, -shW * 0.62, 4.4 * S * bk, shW * 0.30, '#0e1013', 0, 0);
+  oval(0, shW * 0.62, 4.4 * S * bk, shW * 0.30, '#0e1013', 0, 0);
+  ctx.restore();
+  ctx.save();
+  ctx.globalAlpha = 0.28;
+  oval(0, -shW * 0.62, 4.4 * S * bk, shW * 0.30, '#0e1013', 0, 0);
+  oval(0, shW * 0.62, 4.4 * S * bk, shW * 0.30, '#0e1013', 0, 0);
+  ctx.restore();
+
+  if (L.torn) {
+    ctx.save();
+    ctx.beginPath(); ctx.ellipse(0, 0, 6.3 * S * bk, shW, 0, 0, TAU); ctx.clip();
+    ctx.fillStyle = 'rgba(18,20,22,.6)';
+    ctx.beginPath();
+    ctx.moveTo(-2.6 * S, -shW * 0.55);
+    ctx.lineTo(2.2 * S, -shW * 0.85);
+    ctx.lineTo(2.6 * S, shW * 0.35);
+    ctx.lineTo(-2.4 * S, shW * 0.75);
+    ctx.closePath(); ctx.fill();
+    ctx.restore();
+  }
+
+  if (o.feature === 'belly') {
+    oval(4.6 * S, 0, 8.0 * S, 11.0 * S, '#a8ae66', 0, 1.8);
+    ctx.fillStyle = 'rgba(92,98,40,.78)';
+    for (let i = 0; i < 7; i++) {
+      const a = i * 0.9;
+      ctx.beginPath();
+      ctx.arc(4.6 * S + Math.cos(a) * 4.6 * S, Math.sin(a) * 5.4 * S, 1.6 * S, 0, TAU);
+      ctx.fill();
+    }
+  }
+  if (o.feature === 'carapace' || o.feature === 'bossbone') {
+    const n = o.feature === 'bossbone' ? 4 : 3;
+    for (let i = 0; i < n; i++) {
+      const t = i / n;
+      oval(-4.6 * S - i * 2.4 * S, 0, 4.2 * S, (shW - i * 1.4 * S) * (1 - t * 0.13),
+        i % 2 ? '#767c85' : '#61666f', 0, 1.7);
+    }
+    ctx.strokeStyle = 'rgba(214,222,232,.55)'; ctx.lineWidth = 1.5 * S;
+    ctx.beginPath(); ctx.moveTo(-6 * S, 0); ctx.lineTo(-14.5 * S, 0); ctx.stroke();
+  }
+  if (o.feature === 'crawl') {
+    oval(1.0 * S, 0, 10.6 * S, 5.8 * S, L.cloth, 0, 1.7);
+  }
+
+  if (o.weakpoint) {
+    ctx.save();
+    ctx.globalAlpha = 0.55 + Math.sin((o.time || 0) * 3) * 0.2;
+    oval(-9.0 * S, 0, 4.4 * S, 3.6 * S, '#e8dcc8', 0, 0);
+    ctx.restore();
+  }
+
+  /* 手臂：上臂是袖子（衣着色），前臂与手是皮肤色——细一些，别抢躯干的视觉 */
+  const ax = 0.4 * S, ay = shW * 1.0;
+  const spec = [];
+  if (pose === 'gun') {
+    spec.push({ ex: 7.0 * S, ey: 4.8 * S, hx: 13.2 * S, hy: 2.2 * S });
+    spec.push({ ex: 5.8 * S, ey: -4.6 * S, hx: 9.0 * S, hy: -2.8 * S });
+  } else if (pose === 'reach') {
+    spec.push({ ex: 7.4 * S, ey: shW * 1.02, hx: 14.6 * S, hy: 6.8 * S });
+    spec.push({ ex: 7.4 * S, ey: -shW * 1.02, hx: 14.2 * S, hy: -7.4 * S });
+  } else if (pose === 'lunge') {
+    spec.push({ ex: 8.8 * S, ey: shW * 1.0, hx: 18.0 * S, hy: 5.6 * S });
+    spec.push({ ex: 8.8 * S, ey: -shW * 1.0, hx: 17.4 * S, hy: -6.2 * S });
+  } else if (pose === 'crawl') {
+    spec.push({ ex: 8.6 * S, ey: 6.8 * S, hx: 15.8 * S, hy: 5.4 * S });
+    spec.push({ ex: 8.6 * S, ey: -6.8 * S, hx: 15.4 * S, hy: -5.8 * S });
+  } else if (pose === 'sprint') {
+    spec.push({ ex: 4.4 * S + armSw, ey: shW * 0.9, hx: 2.0 * S + armSw * 1.8, hy: shW * 1.06 });
+    spec.push({ ex: 4.4 * S - armSw, ey: -shW * 0.9, hx: 2.0 * S - armSw * 1.8, hy: -shW * 1.06 });
+  } else if (pose === 'cower') {
+    spec.push({ ex: 3.8 * S, ey: shW * 1.0, hx: 8.6 * S, hy: 5.2 * S });
+    spec.push({ ex: 3.4 * S, ey: -shW * 1.0, hx: 8.0 * S, hy: -5.4 * S });
+  } else {
+    spec.push({ ex: 1.0 * S, ey: shW * 1.08, hx: -2.6 * S, hy: shW * 1.18 });
+    spec.push({ ex: 1.0 * S, ey: -shW * 1.08, hx: -2.6 * S, hy: -shW * 1.18 });
+  }
+  if (L.missingArm) spec.pop();
+  for (const a2 of spec) {
+    limb(ax, a2.ey, a2.ex, a2.ey * 0.92, 1.9 * S * bk, L.cloth);
+    limb(a2.ex, a2.ey * 0.92, a2.hx, a2.hy, 1.6 * S * bk, L.skin);
+  }
+
+  if (o.pack) {
+    oval(-5.2 * S, 0, 5.0 * S * o.pack, shW * 0.86, '#4a4438', 0, 1.7);
+  }
+
+  /* 头：俯视看到的主要是头顶（头发/帽子），只有前方露出一小块脸 */
+  const hd = 4.6 * S * L.headMul;
+  const hxo = 1.9 * S - (o.howl ? 1.3 * S : 0);
+  ctx.beginPath(); ctx.arc(hxo, 0, hd, 0, TAU);
+  ctx.fillStyle = L.hairStyle === 0 ? L.skin : L.hair; ctx.fill();
+  ctx.lineWidth = 1.7; ctx.strokeStyle = OUTLINE; ctx.stroke();
+
+  if (L.hat) {
+    oval(hxo, 0, hd * 0.98, hd * 0.98, '#3a3a38', 0, 1.6);
+    oval(hxo + hd * 0.55, 0, hd * 0.42, hd * 0.52, '#2e2e2c', 0, 0);
+  } else if (L.hairStyle > 0) {
+    ctx.beginPath(); ctx.arc(hxo + hd * 0.44, 0, hd * 0.62, 0, TAU);
+    ctx.fillStyle = L.skin; ctx.fill();
+    ctx.lineWidth = 1.0; ctx.strokeStyle = OUTLINE; ctx.stroke();
+  }
+
+  if (!o.dead) {
+    ctx.fillStyle = o.aggro ? '#e0574a' : '#1a1c20';
+    const ex2 = L.hat ? hxo + hd * 0.62 : hxo + hd * 0.78;
+    ctx.beginPath(); ctx.arc(ex2, -hd * 0.34, Math.max(0.85, 1.15 * S), 0, TAU); ctx.fill();
+    ctx.beginPath(); ctx.arc(ex2, hd * 0.34, Math.max(0.85, 1.15 * S), 0, TAU); ctx.fill();
+  }
+  if (o.howl) {
+    ctx.fillStyle = '#2a1216';
+    ctx.beginPath(); ctx.ellipse(hxo + hd * 0.92, 0, 2.2 * S, 1.8 * S, 0, 0, TAU); ctx.fill();
+  }
+
+  if (hp < 0.85 && L.decals.length) {
+    const a = clamp((0.85 - hp) * 1.5, 0, 0.78);
+    ctx.fillStyle = 'rgba(92,20,16,' + a.toFixed(3) + ')';
+    for (const d of L.decals) { ctx.beginPath(); ctx.arc(d.x * S, d.y * S, d.rr * S, 0, TAU); ctx.fill(); }
+  }
+  if (o.infected) {
+    ctx.fillStyle = 'rgba(170,52,38,.12)';
+    ctx.beginPath(); ctx.arc(0, 0, (shW + 4) * S, 0, TAU); ctx.fill();
+  }
+}
+
+function drawWeapon(wid, S, flip) {
+  const hx = flip ? 8.8 * S : 12.8 * S, hy = flip ? -2.8 * S : 2.2 * S;
+  if (wid === 'pistol') {
+    ctx.fillStyle = '#24262b';
+    ctx.fillRect(hx - 1.2 * S, hy - 1.9 * S, 7.2 * S, 3.8 * S);
+    ctx.fillStyle = '#3d4048'; ctx.fillRect(hx - 3 * S, hy - 1.3 * S, 2.4 * S, 4 * S);
+    ctx.fillStyle = '#565a63'; ctx.fillRect(hx + 5.6 * S, hy - 1.2 * S, 3.6 * S, 2.4 * S);
+  } else if (wid === 'shotgun') {
+    ctx.fillStyle = '#42301f'; ctx.fillRect(hx - 8 * S, hy - 1.6 * S, 7 * S, 3.2 * S);
+    ctx.fillStyle = '#24262b'; ctx.fillRect(hx - 1.6 * S, hy - 2 * S, 15 * S, 4 * S);
+    ctx.fillStyle = '#4d525c'; ctx.fillRect(hx + 11.4 * S, hy - 1.2 * S, 4.4 * S, 2.4 * S);
+  } else {
+    ctx.strokeStyle = '#6e7480'; ctx.lineWidth = 3 * S; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(hx - 3.5 * S, hy + 1.4 * S); ctx.lineTo(hx + 8 * S, hy - 3.4 * S); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(hx + 8 * S, hy - 3.4 * S); ctx.lineTo(hx + 11.5 * S, hy + 0.6 * S); ctx.stroke();
+  }
+}
+
+function drawCorpse(c) {
+  const S = c.scale, L = c.look;
+  const t = clamp(c.t / 0.42, 0, 1);
+  const ease = 1 - Math.pow(1 - t, 3);
+  ctx.save();
+  ctx.fillStyle = 'rgba(74,20,16,' + (0.20 + c.gore * 0.42).toFixed(2) + ')';
+  ctx.beginPath(); ctx.ellipse(0, 0, 26 * S * ease, 18 * S * ease, c.rot, 0, TAU); ctx.fill();
+  ctx.rotate(c.rot);
+  const sg = 1 - (1 - ease) * 0.25;
+  ctx.scale(sg, sg);
+  for (const l of c.limbs) {
+    limb(l.x1 * S, l.y1 * S, l.x1 * S + l.dx * S * ease, l.y1 * S + l.dy * S * ease, 2.9 * S, l.col);
+  }
+  oval(0, 0, 7.6 * S * L.bulk, 8.6 * S * L.shoulder, L.cloth);
+  ctx.beginPath(); ctx.arc(c.headOff * S, c.headY * S, 5.8 * S, 0, TAU);
+  ctx.fillStyle = L.skin; ctx.fill();
+  ctx.lineWidth = 1.5; ctx.strokeStyle = OUTLINE; ctx.stroke();
+  if (L.hairStyle > 0) {
+    ctx.beginPath();
+    ctx.arc(c.headOff * S, c.headY * S, 5.5 * S, Math.PI * 0.5, Math.PI * 1.5);
+    ctx.closePath(); ctx.fillStyle = L.hair; ctx.fill();
+  }
+  ctx.fillStyle = 'rgba(92,20,16,.6)';
+  for (const d of L.decals) { ctx.beginPath(); ctx.arc(d.x * S, d.y * S, d.rr * S, 0, TAU); ctx.fill(); }
+  ctx.restore();
+}
+
+function mkCorpse(z) {
+  const seed = Math.floor(Math.random() * 1e9);
+  const r = mulberry32(seed);
+  const L = z.look || makeLook(seed, 'walker');
+  const S = z.type === 'boss' ? 2.4 : 1;
+  return {
+    x: z.x, y: z.y, t: 0, gore: L.gore, look: L, scale: S,
+    rot: z.facing + rand(-0.9, 0.9),
+    headOff: -4 - r() * 3, headY: (r() * 2 - 1) * 5,
+    limbs: [
+      { x1: 0.8, y1: -4.3, dx: -6 - r() * 4, dy: -3 - r() * 6, col: L.pant },
+      { x1: 0.8, y1: 4.3, dx: -6 - r() * 4, dy: 3 + r() * 6, col: L.pant },
+      { x1: 0.9, y1: -7.9, dx: 8 + r() * 8, dy: -2 - r() * 7, col: L.skin },
+      { x1: 0.9, y1: 7.9, dx: 8 + r() * 8, dy: 2 + r() * 7, col: L.skin }
+    ]
+  };
+}
+
+/* ============================================================
+   渲染
+   ============================================================ */
+function render() {
+  const p = R.player, s = stats();
+  let shx = 0, shy = 0;
+  if (R.shakeT > 0) { shx = rand(-R.shake, R.shake); shy = rand(-R.shake, R.shake); }
+  const camX = R.cam.x + shx, camY = R.cam.y + shy;
+  const vw = VW / ZOOM, vh = VH / ZOOM;
+
+  ctx.fillStyle = '#15161a';
+  ctx.fillRect(0, 0, VW, VH);
+
+  /* 世界绘制统一放在缩放坐标系里：坐标 = 世界坐标 */
+  ctx.save();
+  ctx.translate(VW / 2, VH / 2);
+  ctx.scale(ZOOM, ZOOM);
+  ctx.translate(-camX, -camY);
+
+  const W2S = (wx, wy) => [wx, wy];
+  const inView = (x, y, pad) => x > camX - vw / 2 - pad && x < camX + vw / 2 + pad &&
+    y > camY - vh / 2 - pad && y < camY + vh / 2 + pad;
+
+  const tx0 = Math.max(0, Math.floor((camX - vw / 2) / TS) - 1);
+  const tx1 = Math.min(MW - 1, Math.floor((camX + vw / 2) / TS) + 1);
+  const ty0 = Math.max(0, Math.floor((camY - vh / 2) / TS) - 1);
+  const ty1 = Math.min(MH - 1, Math.floor((camY + vh / 2) / TS) + 1);
+
+  const GROUND = ['#212328', '#1f2126', '#232529'];
+  const ROADC = ['#2b2d33', '#292b30', '#2c2e34'];
+  const FLOORC = ['#2f3138', '#2d2f36', '#31333a'];
+
+  for (let ty = ty0; ty <= ty1; ty++) {
+    for (let tx = tx0; tx <= tx1; tx++) {
+      const t = R.grid[ty * MW + tx];
+      const X0 = tx * TS, Y0 = ty * TS;
+      const v = TILE_SHADE[(tx * 7 + ty * 13) % 10];
+      if (t === T_WALL) {
+        ctx.fillStyle = '#41444c'; ctx.fillRect(X0, Y0, TS, TS);
+        ctx.fillStyle = '#4d515a'; ctx.fillRect(X0, Y0, TS, 7);
+        ctx.fillStyle = '#31343b'; ctx.fillRect(X0, Y0 + TS - 5, TS, 5);
+        ctx.strokeStyle = '#2a2c32'; ctx.lineWidth = 1; ctx.strokeRect(X0 + 0.5, Y0 + 0.5, TS - 1, TS - 1);
+      } else if (t === T_PROP) {
+        ctx.fillStyle = '#3a3d44'; rr(X0 + 3, Y0 + 3, TS - 6, TS - 6, 5); ctx.fill();
+        ctx.strokeStyle = '#4c505a'; ctx.lineWidth = 1; ctx.stroke();
+      } else {
+        const pal = t === T_ROAD ? ROADC : t === T_FLOOR ? FLOORC : GROUND;
+        ctx.fillStyle = pal[v]; ctx.fillRect(X0, Y0, TS, TS);
+        if (t === T_ROAD) {
+          ctx.fillStyle = 'rgba(180,175,150,.10)';
+          if (ty % 15 === 1) ctx.fillRect(X0, Y0 + TS / 2 - 1.5, TS, 3);
+          if (tx % 17 === 1) ctx.fillRect(X0 + TS / 2 - 1.5, Y0, 3, TS);
+        }
+      }
+    }
+  }
+
+  /* 撤离点 */
+  if (inView(R.exit.x, R.exit.y, 200)) {
+    const [ex, ey] = W2S(R.exit.x, R.exit.y);
+    const done = objProgress().done;
+    const pulse = 1 + Math.sin(R.time * 2.6) * 0.05;
+    ctx.save();
+    ctx.globalAlpha = 0.14;
+    ctx.fillStyle = done ? '#3f9f63' : '#8a8f4a';
+    ctx.beginPath(); ctx.arc(ex, ey, R.exit.r * pulse, 0, TAU); ctx.fill();
+    ctx.globalAlpha = 0.85;
+    ctx.strokeStyle = done ? '#4fc47a' : '#9aa05a';
+    ctx.lineWidth = 2; ctx.setLineDash([9, 7]);
+    ctx.beginPath(); ctx.arc(ex, ey, R.exit.r * pulse, 0, TAU); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.restore();
+    txt('撤 离 点', ex, ey - 6, 15, done ? '#6fdc9a' : '#a8ad72', 'center', 500);
+    if (done) txt('已具备撤离条件', ex, ey + 14, 12, '#4fc47a', 'center');
+  }
+
+  /* 电闸 */
+  if (R.gen && inView(R.gen.x, R.gen.y, 120)) {
+    const [gx, gy] = W2S(R.gen.x, R.gen.y);
+    ctx.fillStyle = R.genActive ? '#3d5a42' : '#4a4432';
+    rr(gx - 20, gy - 20, 40, 40, 6); ctx.fill();
+    ctx.strokeStyle = R.genActive ? '#5fbf7f' : '#c9a227'; ctx.lineWidth = 1.5; ctx.stroke();
+    txt('电闸', gx, gy + 30, 12, R.genActive ? '#5fbf7f' : '#c9a227', 'center');
+  }
+
+  /* 物资箱 */
+  const KINDNAME = { crate: '木箱', shelf: '货架', locker: '储物柜', medbox: '医疗箱', corpse: '尸体' };
+  const KINDCOL = { crate: '#6b5a3e', shelf: '#5a5f4a', locker: '#4a5560', medbox: '#6d4a4a', corpse: '#3f4038' };
+  for (const c of R.containers) {
+    if (c.looted) continue;
+    if (!inView(c.x, c.y, 60)) continue;
+    const [cx, cy] = W2S(c.x, c.y);
+    ctx.fillStyle = KINDCOL[c.kind] || '#6b5a3e';
+    if (c.kind === 'corpse') { ctx.beginPath(); ctx.ellipse(cx, cy, 19, 11, 0, 0, TAU); ctx.fill(); }
+    else { rr(cx - 16, cy - 14, 32, 28, 4); ctx.fill(); }
+    ctx.strokeStyle = 'rgba(201,162,39,.55)'; ctx.lineWidth = 1.2; ctx.stroke();
+    if (inView(c.x, c.y, 30)) txt(KINDNAME[c.kind] || '', cx, cy + 26, 11.5, 'rgba(201,162,39,.75)', 'center');
+  }
+
+  /* 地面物品 */
+  for (const it of R.items) {
+    if (!inView(it.x, it.y, 40)) continue;
+    const [ix, iy] = W2S(it.x, it.y);
+    const bob = Math.sin((R.time + it.t) * 3.4) * 2;
+    ctx.fillStyle = 'rgba(201,162,39,.20)';
+    ctx.beginPath(); ctx.arc(ix, iy, 11, 0, TAU); ctx.fill();
+    ctx.fillStyle = '#d8b544';
+    rr(ix - 5, iy - 5 + bob, 10, 10, 2); ctx.fill();
+  }
+
+  /* 毒云 */
+  for (const c of R.clouds) {
+    const [cx, cy] = W2S(c.x, c.y);
+    ctx.save();
+    ctx.globalAlpha = clamp(c.life / 9, 0, 1) * 0.34;
+    ctx.fillStyle = '#7f8f3a';
+    ctx.beginPath(); ctx.arc(cx, cy, c.r, 0, TAU); ctx.fill();
+    ctx.restore();
+    ctx.strokeStyle = 'rgba(143,159,58,.5)'; ctx.lineWidth = 1.5;
+    ctx.beginPath(); ctx.arc(cx, cy, c.r, 0, TAU); ctx.stroke();
+  }
+
+  /* 尸体 */
+  for (const c of R.corpses) {
+    if (!inView(c.x, c.y, 80)) continue;
+    const [cx, cy] = W2S(c.x, c.y);
+    ctx.save(); ctx.translate(cx, cy); drawCorpse(c); ctx.restore();
+  }
+
+  /* NPC */
+  for (const n of R.npcs) {
+    if (!inView(n.x, n.y, 80)) continue;
+    const [nx, ny] = W2S(n.x, n.y);
+    ctx.fillStyle = 'rgba(0,0,0,.36)';
+    ctx.beginPath(); ctx.ellipse(nx + 2, ny + 3, 14, 11, n.facing, 0, TAU); ctx.fill();
+    if (!n.following) {
+      ctx.fillStyle = 'rgba(201,163,184,.13)';
+      ctx.beginPath(); ctx.arc(nx, ny, 28, 0, TAU); ctx.fill();
+    }
+    ctx.save(); ctx.translate(nx, ny); ctx.rotate(n.facing);
+    drawActor({
+      look: n.look, phase: n.phase, moving: n.moving,
+      pose: n.following ? 'cower' : 'idle', scale: 1, hpRatio: 1
+    });
+    ctx.restore();
+    txt(n.data.name + (n.following ? '（护送中）' : '　[E] 接应'), nx, ny - 32, 12.5, '#d8c3cf', 'center');
+  }
+
+  /* 丧尸 */
+  for (const z of R.zombies) {
+    if (!z.alive) continue;
+    if (!inView(z.x, z.y, 120)) continue;
+    const [zx, zy] = W2S(z.x, z.y);
+    const S = z.boss ? 2.4 : 1;
+
+    if (z.type === 'lurker' && z.state === 'lurk') {
+      ctx.fillStyle = 'rgba(0,0,0,.3)';
+      ctx.beginPath(); ctx.ellipse(zx + 2, zy + 3, 18, 11, z.facing, 0, TAU); ctx.fill();
+      ctx.save(); ctx.translate(zx, zy); ctx.rotate(z.facing);
+      drawActor({ look: z.look, phase: 0, moving: false, pose: 'crawl', feature: 'crawl', scale: 1, dead: true });
+      ctx.restore();
+      continue;
+    }
+    if (z.boss && z.state === 'tele') {
+      ctx.fillStyle = 'rgba(200,60,40,.28)';
+      ctx.beginPath(); ctx.arc(zx, zy, 46 + Math.sin(R.time * 26) * 6, 0, TAU); ctx.fill();
+      ctx.strokeStyle = 'rgba(224,87,74,.8)'; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.arc(zx, zy, 52 + Math.sin(R.time * 26) * 6, 0, TAU); ctx.stroke();
+    }
+
+    ctx.fillStyle = 'rgba(0,0,0,.36)';
+    ctx.beginPath(); ctx.ellipse(zx + 2 * S, zy + 3 * S, 14 * S, 11 * S, z.facing, 0, TAU); ctx.fill();
+
+    const attacking = z.windup !== undefined || z.cd > z.def.atk - 0.3;
+    let pose = 'reach', feature;
+    if (z.type === 'runner') pose = 'sprint';
+    if (z.type === 'lurker') { pose = 'crawl'; feature = 'crawl'; }
+    else if (z.type === 'bloater') feature = 'belly';
+    else if (z.type === 'carapace') feature = 'carapace';
+    else if (z.boss) feature = 'bossbone';
+    if (!z.boss) {
+      if (attacking) pose = z.type === 'lurker' ? 'crawl' : 'lunge';
+      else if (z.state === 'lunge') pose = 'lunge';
+    }
+    ctx.save(); ctx.translate(zx, zy); ctx.rotate(z.facing);
+    drawActor({
+      look: z.look, phase: z.phase, moving: z.moving, pose, feature, scale: S,
+      hpRatio: z.hp / z.maxHp, aggro: z.aggro,
+      howl: z.type === 'howler' && z.howlCd > 4.9,
+      weakpoint: z.type === 'carapace' || z.boss,
+      time: R.time
+    });
+    ctx.restore();
+
+    if (z.hitT > 0) {
+      ctx.save();
+      ctx.globalAlpha = (z.hitT / 0.12) * 0.5;
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.ellipse(zx, zy, 13 * S, 13 * S, 0, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+    if (z.hp < z.maxHp) {
+      const bw = z.boss ? 96 : 30, bx = zx - bw / 2, by = zy - 20 * S - (z.boss ? 14 : 6);
+      ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(bx, by, bw, z.boss ? 6 : 3.5);
+      ctx.fillStyle = z.boss ? '#c0352a' : '#9aa879';
+      ctx.fillRect(bx, by, bw * clamp(z.hp / z.maxHp, 0, 1), z.boss ? 6 : 3.5);
+    }
+    if (z.boss) txt(z.name, zx, zy - 62, 14, '#e08b7a', 'center', 500);
+  }
+
+  /* 铁穹士兵 */
+  for (const h of R.humans) {
+    if (!h.alive) continue;
+    if (!inView(h.x, h.y, 90)) continue;
+    const [hx, hy] = W2S(h.x, h.y);
+    ctx.fillStyle = 'rgba(0,0,0,.36)';
+    ctx.beginPath(); ctx.ellipse(hx + 2, hy + 3, 14, 11, h.facing, 0, TAU); ctx.fill();
+    ctx.save(); ctx.translate(hx, hy); ctx.rotate(h.facing);
+    drawActor({
+      look: h.look, phase: h.phase || 0, moving: h.moving, pose: 'gun',
+      scale: 1, hpRatio: h.hp / h.maxHp
+    });
+    drawWeapon('pistol', 1, false);
+    ctx.restore();
+    if (h.hitT > 0) {
+      ctx.save();
+      ctx.globalAlpha = (h.hitT / 0.12) * 0.5;
+      ctx.fillStyle = '#fff';
+      ctx.beginPath(); ctx.arc(hx, hy, 13, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+    if (h.hp < h.maxHp) {
+      ctx.fillStyle = 'rgba(0,0,0,.6)'; ctx.fillRect(hx - 15, hy - 20, 30, 3.5);
+      ctx.fillStyle = '#6f9fd8'; ctx.fillRect(hx - 15, hy - 20, 30 * clamp(h.hp / h.maxHp, 0, 1), 3.5);
+    }
+  }
+
+  /* 挥砍弧 */
+  for (const q of R.parts) {
+    if (q.kind !== 'swing') continue;
+    const [qx, qy] = W2S(q.x, q.y);
+    ctx.save();
+    ctx.globalAlpha = 1 - q.t / q.life;
+    ctx.strokeStyle = '#e8e2d4'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.arc(qx, qy, q.r * 0.82, q.a - 0.9, q.a + 0.9); ctx.stroke();
+    ctx.restore();
+  }
+
+  /* 玩家 */
+  {
+    if (!p.look) p.look = makeLook(20260916, 'player');
+    const [px, py] = W2S(p.x, p.y);
+    const wid = WEAPON_ORDER[G.slot], w = WEAPONS[wid];
+    ctx.fillStyle = 'rgba(0,0,0,.42)';
+    ctx.beginPath(); ctx.ellipse(px + 2, py + 3, 14, 11, p.dir, 0, TAU); ctx.fill();
+    if (G.infected > 0) {
+      ctx.fillStyle = 'rgba(170,52,38,.13)';
+      ctx.beginPath(); ctx.arc(px, py, 24 + Math.sin(R.time * 7) * 3, 0, TAU); ctx.fill();
+    }
+    ctx.save(); ctx.translate(px, py); ctx.rotate(p.dir);
+    drawActor({
+      look: p.look, phase: p.phase, moving: p.moving, pose: 'gun', scale: 1,
+      hpRatio: G.hp / s.maxHp, pack: 0.45 + clamp(invWeight() / s.cap, 0, 1.2) * 0.95,
+      infected: G.infected > 0
+    });
+    if (w.type === 'melee') {
+      ctx.save();
+      ctx.globalAlpha = p.swing > 0 ? 1 : 0.9;
+      drawWeapon('crowbar', 1, false);
+      ctx.restore();
+    } else {
+      drawWeapon(wid, 1, false);
+    }
+    if (p.muzzle > 0) {
+      ctx.save();
+      ctx.globalAlpha = p.muzzle / 0.055;
+      const mx = wid === 'shotgun' ? 27 : 20;
+      ctx.fillStyle = '#ffd98a';
+      ctx.beginPath(); ctx.arc(mx, 3.2, wid === 'shotgun' ? 12 : 8, 0, TAU); ctx.fill();
+      ctx.fillStyle = 'rgba(255,240,200,.75)';
+      ctx.beginPath(); ctx.arc(mx, 3.2, wid === 'shotgun' ? 6 : 4, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+    if (p.invuln > 0) {
+      ctx.save();
+      ctx.globalAlpha = p.invuln / 0.45 * 0.45;
+      ctx.fillStyle = '#ff8a70';
+      ctx.beginPath(); ctx.arc(0, 0, 15, 0, TAU); ctx.fill();
+      ctx.restore();
+    }
+    ctx.restore();
+  }
+
+  /* 子弹 */
+  for (const b of R.bullets) {
+    const [bx, by] = W2S(b.x, b.y);
+    ctx.strokeStyle = b.friendly ? '#ffe9a8' : '#ff8a6a';
+    ctx.lineWidth = 2.2;
+    ctx.beginPath();
+    ctx.moveTo(bx, by);
+    ctx.lineTo(bx - b.vx * 0.012, by - b.vy * 0.012);
+    ctx.stroke();
+  }
+
+  /* 粒子 */
+  for (const q of R.parts) {
+    const life = 1 - q.t / q.life;
+    if (q.kind === 'blood') {
+      const [qx, qy] = W2S(q.x, q.y);
+      ctx.fillStyle = 'rgba(122,31,26,' + clamp(life, 0, 1) * 0.9 + ')';
+      ctx.beginPath(); ctx.arc(qx, qy, q.r, 0, TAU); ctx.fill();
+    } else if (q.kind === 'spark') {
+      const [qx, qy] = W2S(q.x, q.y);
+      ctx.fillStyle = 'rgba(255,214,150,' + clamp(life, 0, 1) + ')';
+      ctx.beginPath(); ctx.arc(qx, qy, q.r, 0, TAU); ctx.fill();
+    } else if (q.kind === 'ring') {
+      const [qx, qy] = W2S(q.x, q.y);
+      ctx.save();
+      ctx.strokeStyle = q.color || '#fff';
+      ctx.lineWidth = 1 + 5 * life;
+      ctx.globalAlpha = clamp(life, 0, 1) * 0.65;
+      ctx.beginPath(); ctx.arc(qx, qy, lerp(q.r, q.rm, 1 - life), 0, TAU); ctx.stroke();
+      ctx.restore();
+    }
+  }
+
+  /* 黑暗 */
+  {
+    const [px, py] = W2S(p.x, p.y);
+    const radius = R.light * s.lightMul;
+    const g = ctx.createRadialGradient(px, py, radius * 0.20, px, py, radius);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(0.55, 'rgba(0,0,0,' + (R.dark * 0.42).toFixed(3) + ')');
+    g.addColorStop(1, 'rgba(0,0,0,' + R.dark.toFixed(3) + ')');
+    ctx.fillStyle = g;
+    ctx.fillRect(camX - vw / 2 - 8, camY - vh / 2 - 8, vw + 16, vh + 16);
+  }
+
+  /* 飘字 */
+  for (const t of R.texts) {
+    const [tx, ty] = W2S(t.x, t.y);
+    const a = clamp(1 - t.t / t.life, 0, 1);
+    if (t.s) { txt(t.s, tx, ty, 13, 'rgba(201,162,39,' + a + ')', 'center', 500); continue; }
+    const col = t.hurt ? '220,80,64' : (t.weak ? '255,206,110' : '240,236,224');
+    txt(String(Math.abs(t.v)), tx, ty, t.v >= 20 ? 15 : 13, 'rgba(' + col + ',' + a + ')', 'center', 500);
+  }
+
+  ctx.restore();
+
+  drawHUD();
+
+  if (G.paused && !invEl.classList.contains('on')) drawPause();
+  else if (invEl.classList.contains('on')) {
+    ctx.fillStyle = 'rgba(8,9,11,.45)'; ctx.fillRect(0, 0, VW, VH);
+  }
+
+  if (R.hitFlash > 0) {
+    ctx.fillStyle = 'rgba(150,30,20,' + (R.hitFlash * 0.5).toFixed(3) + ')';
+    ctx.fillRect(0, 0, VW, VH);
+  }
+  if (G.infected > 0) {
+    const pulse = 0.06 + Math.sin(R.time * 4) * 0.04;
+    ctx.fillStyle = 'rgba(130,20,10,' + pulse.toFixed(3) + ')';
+    ctx.fillRect(0, 0, VW, VH);
+  }
+}
+
+function drawPause() {
+  ctx.fillStyle = 'rgba(8,9,11,.90)'; ctx.fillRect(0, 0, VW, VH);
+  const pw = 560, ph = 226;
+  ctx.fillStyle = 'rgba(22,24,29,.96)';
+  rr(VW / 2 - pw / 2, VH / 2 - ph / 2, pw, ph, 12); ctx.fill();
+  ctx.strokeStyle = 'rgba(74,77,85,.9)'; ctx.lineWidth = 1; ctx.stroke();
+  txt('暂 停', VW / 2, VH / 2 - 52, 38, '#e6e2d8', 'center', 600);
+  txt('Esc 继续　·　Tab 背包　·　M 静音', VW / 2, VH / 2 + 2, 14, '#a89f92', 'center');
+  txt('WASD 移动　Shift 冲刺　左键攻击　R 装填　E 互动　F 医疗', VW / 2, VH / 2 + 32, 12.5, '#6f685d', 'center');
+  txt('当前目标：' + objProgress().txt, VW / 2, VH / 2 + 66, 13, '#c9a227', 'center');
+}
+
+/* ============================================================
+   HUD
+   ============================================================ */
+function drawHUD() {
+  const p = R.player, s = stats(), w = invWeight();
+  const pad = 22;
+
+  /* 生命 */
+  const barW = 250, bx = pad, by = VH - 96;
+  ctx.fillStyle = 'rgba(10,11,14,.72)'; rr(bx - 6, by - 22, barW + 12, 92, 10); ctx.fill();
+  txt('生命', bx, by - 6, 12, '#9a9285');
+  ctx.fillStyle = 'rgba(0,0,0,.6)'; rr(bx, by + 4, barW, 13, 6); ctx.fill();
+  const hpPct = clamp(G.hp / s.maxHp, 0, 1);
+  ctx.fillStyle = hpPct > 0.5 ? '#5fbf7f' : hpPct > 0.25 ? '#c9a227' : '#c0392b';
+  rr(bx, by + 4, Math.max(2, barW * hpPct), 13, 6); ctx.fill();
+  txt(Math.round(G.hp) + ' / ' + s.maxHp, bx + barW + 10, by + 10, 12.5, '#cfc8ba');
+
+  txt('体力', bx, by + 30, 12, '#9a9285');
+  ctx.fillStyle = 'rgba(0,0,0,.6)'; rr(bx, by + 38, barW, 9, 5); ctx.fill();
+  ctx.fillStyle = '#6f9fd8';
+  rr(bx, by + 38, Math.max(2, barW * (p.stam / 100)), 9, 5); ctx.fill();
+
+  const loadPct = clamp(w / s.cap, 0, 1);
+  txt('负重 ' + w.toFixed(1) + ' / ' + s.cap + ' kg', bx, by + 64, 12,
+    loadPct > 0.98 ? '#cf5a4a' : loadPct > 0.8 ? '#c9a227' : '#9a9285');
+  ctx.fillStyle = 'rgba(0,0,0,.6)'; rr(bx, by + 72, barW, 9, 5); ctx.fill();
+  ctx.fillStyle = loadPct > 0.98 ? '#c0392b' : loadPct > 0.8 ? '#c9a227' : '#8a8f7a';
+  rr(bx, by + 72, Math.max(2, barW * loadPct), 9, 5); ctx.fill();
+
+  /* 武器 */
+  const wid = WEAPON_ORDER[G.slot], wp = WEAPONS[wid];
+  const wx = VW - pad, wy = VH - 78;
+  ctx.fillStyle = 'rgba(10,11,14,.72)'; rr(wx - 268, wy - 26, 274, 74, 10); ctx.fill();
+  txt(wp.name, wx, wy - 6, 15, '#e6e2d8', 'right', 500);
+  if (wp.type === 'melee') {
+    txt('近战 · 无弹药 · 体力消耗 ' + wp.stam, wx, wy + 16, 12.5, '#8d8578', 'right');
+  } else {
+    const need = wp.mag - G.mag[wid];
+    txt(G.mag[wid] + ' / ' + invCount(wp.ammo), wx, wy + 16, 17,
+      G.mag[wid] === 0 ? '#cf5a4a' : '#e6e2d8', 'right', 500);
+    if (p.reloadT > 0) {
+      const total = wp.reload * s.reloadMul;
+      txt('装填中…', wx, wy + 36, 12.5, '#c9a227', 'right');
+      ctx.fillStyle = 'rgba(0,0,0,.6)'; rr(wx - 200, wy + 32, 200, 7, 4); ctx.fill();
+      ctx.fillStyle = '#c9a227'; rr(wx - 200, wy + 32, 200 * (1 - p.reloadT / total), 7, 4); ctx.fill();
+    } else if (need > 0) {
+      txt('按 R 装填（可用 ' + invCount(wp.ammo) + '）', wx, wy + 36, 12, '#8d8578', 'right');
+    }
+  }
+  for (let i = 0; i < WEAPON_ORDER.length; i++) {
+    const id = WEAPON_ORDER[i], u = G.unlocked[id];
+    const sx = wx - 244 + i * 84;
+    ctx.fillStyle = i === G.slot ? 'rgba(168,38,28,.85)' : 'rgba(30,32,37,.85)';
+    rr(sx, VH - 30, 76, 20, 5); ctx.fill();
+    txt((i + 1) + ' ' + WEAPONS[id].name.slice(0, 4), sx + 38, VH - 20, 11.5,
+      u ? (i === G.slot ? '#f0e8dc' : '#a89f92') : '#5c5850', 'center');
+  }
+
+  /* BOSS 血条 */
+  {
+    const boss = R.zombies.find(z => z.boss && z.alive && z.aggro);
+    if (boss) {
+      const bw = 460, bx = VW / 2 - bw / 2, by = pad + 6;
+      ctx.fillStyle = 'rgba(10,11,14,.78)'; rr(bx - 10, by - 12, bw + 20, 44, 8); ctx.fill();
+      txt(boss.name, bx, by - 1, 13, '#e08b7a', 'left', 500);
+      txt(Math.round(boss.hp) + ' / ' + boss.maxHp, bx + bw, by - 1, 12, '#9a9285', 'right');
+      ctx.fillStyle = 'rgba(0,0,0,.6)'; rr(bx, by + 14, bw, 9, 5); ctx.fill();
+      ctx.fillStyle = '#a8261c'; rr(bx, by + 14, Math.max(2, bw * clamp(boss.hp / boss.maxHp, 0, 1)), 9, 5); ctx.fill();
+    }
+  }
+
+  /* 目标 */
+  const o = objProgress();
+  const ox = pad, oy = pad;
+  ctx.fillStyle = 'rgba(10,11,14,.72)'; rr(ox - 6, oy - 8, 300, 66, 10); ctx.fill();
+  txt(R.def.n + '　' + R.def.name, ox, oy + 6, 14, '#e6e2d8', 'left', 500);
+  txt(R.def.type, ox + 288, oy + 6, 11.5, '#c9a227', 'right');
+  txt((o.done ? '✓ ' : '· ') + o.txt, ox, oy + 30, 13, o.done ? '#5fbf7f' : '#a89f92');
+  ctx.fillStyle = 'rgba(0,0,0,.6)'; rr(ox, oy + 42, 288, 7, 4); ctx.fill();
+  ctx.fillStyle = o.done ? '#5fbf7f' : '#8a8f7a';
+  rr(ox, oy + 42, Math.max(2, 288 * clamp(o.pct, 0, 1)), 7, 4); ctx.fill();
+
+  /* 尸潮压力 */
+  txt('尸潮压力 ' + R.pressure.toFixed(1), ox, oy + 76, 12, R.pressure > 3 ? '#cf5a4a' : '#8d8578');
+  txt('停留 ' + Math.floor(R.time / 60) + ':' + String(Math.floor(R.time % 60)).padStart(2, '0'), ox + 288, oy + 76, 12, '#8d8578', 'right');
+
+  /* 小地图 */
+  const MW2 = 176, MH2 = Math.round(MW2 * MH / MW);
+  const mx = VW - MW2 - pad, my = pad;
+  ctx.fillStyle = 'rgba(10,11,14,.78)'; rr(mx - 6, my - 6, MW2 + 12, MH2 + 12, 8); ctx.fill();
+  const sxk = MW2 / MW, syk = MH2 / MH;
+  ctx.fillStyle = 'rgba(60,64,72,.85)';
+  for (let ty = 0; ty < MH; ty++) for (let tx = 0; tx < MW; tx++) {
+    if (R.grid[ty * MW + tx] === T_WALL) ctx.fillRect(mx + tx * sxk, my + ty * syk, Math.ceil(sxk), Math.ceil(syk));
+  }
+  const dot = (wx, wy, c, r) => { ctx.fillStyle = c; ctx.beginPath(); ctx.arc(mx + wx / TS * sxk, my + wy / TS * syk, r, 0, TAU); ctx.fill(); };
+  for (const c of R.containers) if (!c.looted) dot(c.x, c.y, 'rgba(201,162,39,.75)', 1.7);
+  if (R.gen) dot(R.gen.x, R.gen.y, R.genActive ? '#5fbf7f' : '#c9a227', 2.6);
+  for (const z of R.zombies) {
+    if (!z.alive) continue;
+    if (dist(z.x, z.y, p.x, p.y) > 760) continue;
+    dot(z.x, z.y, z.boss ? '#e0574a' : 'rgba(200,90,70,.72)', z.boss ? 3.6 : 1.9);
+  }
+  for (const h of R.humans) if (h.alive && dist(h.x, h.y, p.x, p.y) < 900) dot(h.x, h.y, '#6f9fd8', 2);
+  for (const n of R.npcs) dot(n.x, n.y, '#c9a3b8', 2.6);
+  dot(R.exit.x, R.exit.y, '#4fc47a', 3.4);
+  dot(p.x, p.y, '#f0e8dc', 2.6);
+  ctx.strokeStyle = 'rgba(240,232,220,.7)'; ctx.lineWidth = 1.4;
+  ctx.beginPath();
+  ctx.moveTo(mx + p.x / TS * sxk, my + p.y / TS * syk);
+  ctx.lineTo(mx + (p.x + Math.cos(p.dir) * 52) / TS * sxk, my + (p.y + Math.sin(p.dir) * 52) / TS * syk);
+  ctx.stroke();
+
+  /* 交互提示 */
+  const pr = interactPrompt();
+  if (pr) {
+    ctx.fillStyle = 'rgba(10,11,14,.8)';
+    ctx.font = '500 13.5px "PingFang SC","Microsoft YaHei",sans-serif';
+    const wPx = Math.min(600, ctx.measureText(pr).width + 48);
+    rr(VW / 2 - wPx / 2, VH - 158, wPx, 30, 8); ctx.fill();
+    txt(pr, VW / 2, VH - 143, 13.5, '#e6e2d8', 'center', 500);
+  }
+
+  /* 感染警告 */
+  if (G.infected > 0) {
+    txt('感染中　' + G.infected.toFixed(0) + ' 秒　— 用血清，或立刻撤离', VW / 2, pad + 14, 14, '#e0574a', 'center', 500);
+  }
+  /* 尸潮警告 */
+  if (R.ambushWarn > 0) {
+    ctx.save();
+    ctx.globalAlpha = clamp(R.ambushWarn, 0, 1);
+    txt('尸 潮 靠 近 中', VW / 2, pad + (G.infected > 0 ? 42 : 14), 16, '#cf5a4a', 'center', 500);
+    ctx.restore();
+  }
+  /* 目标完成提示 */
+  if (objProgress().done && !R.over) {
+    txt('目标完成 — 前往撤离点', VW / 2, VH - 182, 14, '#5fbf7f', 'center', 500);
+  }
+
+  drawObjectiveArrow();
+
+  /* 受伤方向 */
+  if ((R.dmgDirT || 0) > 0) {
+    ctx.save();
+    ctx.globalAlpha = clamp(R.dmgDirT / 0.85, 0, 1) * 0.8;
+    ctx.strokeStyle = '#e0574a'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(VW / 2, VH / 2, 98, R.dmgDir - 0.30, R.dmgDir + 0.30); ctx.stroke();
+    ctx.restore();
+  }
+
+  /* 准星 */
+  ctx.strokeStyle = 'rgba(230,226,216,.75)'; ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ctx.moveTo(mouse.x - 9, mouse.y); ctx.lineTo(mouse.x - 3, mouse.y);
+  ctx.moveTo(mouse.x + 3, mouse.y); ctx.lineTo(mouse.x + 9, mouse.y);
+  ctx.moveTo(mouse.x, mouse.y - 9); ctx.lineTo(mouse.x, mouse.y - 3);
+  ctx.moveTo(mouse.x, mouse.y + 3); ctx.lineTo(mouse.x, mouse.y + 9);
+  ctx.stroke();
+
+  if (R.hitMark > 0) {
+    ctx.save();
+    ctx.globalAlpha = clamp(R.hitMark / 0.18, 0, 1);
+    ctx.strokeStyle = '#ffe9b0'; ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(mouse.x - 11, mouse.y - 6); ctx.lineTo(mouse.x - 6, mouse.y - 11);
+    ctx.moveTo(mouse.x + 11, mouse.y - 6); ctx.lineTo(mouse.x + 6, mouse.y - 11);
+    ctx.moveTo(mouse.x - 11, mouse.y + 6); ctx.lineTo(mouse.x - 6, mouse.y + 11);
+    ctx.moveTo(mouse.x + 11, mouse.y + 6); ctx.lineTo(mouse.x + 6, mouse.y + 11);
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  /* 关卡开场简报 */
+  if (R.time < 3.6 && !G.paused) {
+    const a = R.time < 2.8 ? 1 : (3.6 - R.time);
+    ctx.save();
+    ctx.globalAlpha = a;
+    ctx.fillStyle = 'rgba(10,11,14,.88)';
+    rr(VW / 2 - 300, VH / 2 - 96, 600, 192, 12); ctx.fill();
+    txt(R.def.n + '　' + R.def.name, VW / 2, VH / 2 - 66, 21, '#e6e2d8', 'center', 500);
+    txt('目标：' + objProgress().txt, VW / 2, VH / 2 - 32, 14, '#c9a227', 'center');
+    wrapText(R.def.brief, VW / 2, VH / 2 + 2, 420, 14, '#a89f92');
+    txt('提示：' + R.def.tip, VW / 2, VH / 2 + 66, 12.5, '#7d7669', 'center');
+    txt('点击左键跳过', VW / 2, VH / 2 + 88, 11.5, '#5f5a52', 'center');
+    ctx.restore();
+  }
+}
+function drawObjectiveArrow() {
+  if (G.paused) return;
+  const o = objProgress();
+  let tgt = R.exit;
+  if (!o.done) {
+    if (R.gen && !R.genActive) tgt = R.gen;
+    else if (R.npcs.some(x => !x.following)) tgt = R.npcs.find(x => !x.following);
+    else if (R.def.obj.type === 'loot') {
+      let best = null, bd = 1e9;
+      for (const c of R.containers) {
+        if (c.looted) continue;
+        const d = dist(c.x, c.y, R.player.x, R.player.y);
+        if (d < bd) { bd = d; best = c; }
+      }
+      if (best) tgt = best;
+    } else if (R.def.obj.type === 'kill') {
+      let best = null, bd = 1e9;
+      for (const z of R.zombies) {
+        if (!z.alive) continue;
+        const d = dist(z.x, z.y, R.player.x, R.player.y);
+        if (d < bd) { bd = d; best = z; }
+      }
+      if (best) tgt = best;
+    } else if (R.def.obj.type === 'boss') {
+      const b = R.zombies.find(z => z.boss && z.alive);
+      if (b) tgt = b;
+    }
+  }
+  const p = R.player;
+  const sx = VW / 2 + (tgt.x - R.cam.x) * ZOOM, sy = VH / 2 + (tgt.y - R.cam.y) * ZOOM;
+  const pad = 86;
+  if (sx > pad && sx < VW - pad && sy > pad && sy < VH - pad) return;
+  const ang = Math.atan2(tgt.y - p.y, tgt.x - p.x);
+  const dx = Math.cos(ang), dy = Math.sin(ang), cx = VW / 2, cy = VH / 2;
+  const ex = dx > 1e-4 ? (VW - pad - cx) / dx : dx < -1e-4 ? (pad - cx) / dx : 1e9;
+  const ey = dy > 1e-4 ? (VH - pad - cy) / dy : dy < -1e-4 ? (pad - cy) / dy : 1e9;
+  const t = Math.min(ex, ey);
+  const ax = cx + dx * t, ay = cy + dy * t;
+  ctx.save();
+  ctx.translate(ax, ay); ctx.rotate(ang);
+  ctx.fillStyle = o.done ? 'rgba(79,196,122,.92)' : 'rgba(201,162,39,.92)';
+  ctx.beginPath(); ctx.moveTo(13, 0); ctx.lineTo(-8, 8); ctx.lineTo(-3, 0); ctx.lineTo(-8, -8); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  const m = Math.round(dist(tgt.x, tgt.y, p.x, p.y) / 10);
+  txt((o.done ? '撤离点 ' : '目标 ') + m + 'm', ax - dx * 26, ay - dy * 26, 11.5,
+    o.done ? 'rgba(107,214,150,.9)' : 'rgba(201,162,39,.9)', 'center', 500);
+}
+
+function wrapText(str, cx, cy, maxW, size, color) {
+  ctx.font = '400 ' + size + 'px "PingFang SC","Microsoft YaHei",sans-serif';
+  const lines = [];
+  let cur = '';
+  for (const ch of str) {
+    if (ctx.measureText(cur + ch).width > maxW) { lines.push(cur); cur = ch; }
+    else cur += ch;
+  }
+  if (cur) lines.push(cur);
+  lines.forEach((l, i) => txt(l, cx, cy + i * 21, size, color, 'center'));
+}
+function interactPrompt() {
+  const p = R.player;
+  for (const c of R.containers) if (!c.looted && dist(p.x, p.y, c.x, c.y) < 46) return '[E]　搜刮';
+  for (const n of R.npcs) if (!n.following && dist(p.x, p.y, n.x, n.y) < 62) return '[E]　接应 ' + n.data.name;
+  if (R.gen && !R.genActive && dist(p.x, p.y, R.gen.x, R.gen.y) < 78) return '[E]　启动电闸';
+  if (dist(p.x, p.y, R.exit.x, R.exit.y) < R.exit.r) return objProgress().done ? '[E]　撤离' : '目标未完成 — ' + objProgress().txt;
+  return null;
+}
+
+/* ============================================================
+   界面
+   ============================================================ */
+const KEYHINT = [
+  ['W A S D', '移动'], ['鼠标', '瞄准'], ['左键', '攻击 / 射击'],
+  ['Shift', '冲刺（消耗体力）'], ['R', '装填'], ['1 / 2 / 3', '切换武器'],
+  ['E', '搜刮 / 接应 / 撤离'], ['F', '使用医疗物资'], ['Tab', '背包（暂停）'],
+  ['Esc', '暂停'], ['M', '音效开关']
+];
+function keyTable() {
+  return '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px 26px;margin-top:8px">' +
+    KEYHINT.map(k => '<div style="display:flex;justify-content:space-between;font-size:13.5px;padding:4px 0">' +
+      '<kbd>' + k[0] + '</kbd><span style="color:#9a9285">' + k[1] + '</span></div>').join('') + '</div>';
+}
+
+function showTitle() {
+  G.screen = 'title';
+  showUI(`<div class="screen">
+    <h1 class="title">残响 <span style="color:#5a564e;font-weight:200">/</span> ECHO<small>可玩原型 v0.2　·　第一章 锈城</small></h1>
+    <div class="rule"></div>
+    <p class="sub">2033 年 9 月 17 日，西伯利亚一座污水厂的 23 名工人集体发病。<br>
+    四百天后，你是「残响」基地的外勤。<br><br>
+    每一次出勤，你都要在<b style="color:#e6e2d8">带回物资</b>和<b style="color:#e6e2d8">带人回家</b>之间做选择——
+    背包只有那么大，而救人是要占负重的。<br>
+    而基地能不能撑过这个冬天，取决于你怎么选。</p>
+    <h2 class="sec">操作</h2>
+    ${keyTable()}
+    <div style="margin-top:34px">
+      <button class="btn pri" onclick="startRun()">开始出勤 · 第一章 锈城</button>
+    </div>
+    <div class="hint">第一章共 6 关：5 个小关 + 1 个大关。小关之间只有临时安全屋，<b>不能回基地</b>——
+    只有推进到 1-3 与 1-6 的检查点，才有资格回到营地建造。<br>
+    v0.2：Esc 暂停、死亡可重试本关、战斗与命中反馈重做、目标指引与结算调整。</div>
+  </div>`);
+}
+
+function showPerkScreen() {
+  G.screen = 'perk';
+  const pool = PERKS.slice();
+  const opts = [];
+  for (let i = 0; i < 3 && pool.length; i++) opts.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+  showUI(`<div class="screen">
+    <h2 class="sec">升级</h2>
+    <h1 class="title" style="font-size:38px">等级 ${G.lvl}<small style="letter-spacing:.24em">选择一项长期强化</small></h1>
+    <p class="sub">还剩 ${G.pendingPerks} 次选择。</p>
+    <div class="cards" style="margin-top:22px">
+      ${opts.map(o => `<div class="card" onclick="choosePerk('${o.id}')">
+        <h3>${o.name}</h3><div class="d">${o.desc}</div></div>`).join('')}
+    </div>
+  </div>`);
+}
+function choosePerk(id) {
+  G.perks.push(id);
+  G.pendingPerks--;
+  const s = stats();
+  G.hp = Math.min(s.maxHp, G.hp + 15);
+  SFX.levelup();
+  if (G.pendingPerks > 0) showPerkScreen();
+  else if (G.afterPerk === 'debrief') { G.afterPerk = null; showDebrief(); }
+  else if (G.afterPerk === 'level') { G.afterPerk = null; beginLevel(G.levelIdx + 1); }
+  else { G.screen = 'play'; hideUI(); clearPressed(); updateInvUI(); }
+}
+
+function costOf(b, lv) {
+  const c = {};
+  for (const k in b.cost) c[k] = Math.round(b.cost[k] * (1 + 0.75 * lv));
+  return c;
+}
+function buildCards() {
+  return BUILDINGS.map(b => {
+    const lv = G.build[b.id] || 0;
+    const maxed = lv >= b.max;
+    const reqOk = !b.req || G.npcs.includes(b.req);
+    const cost = costOf(b, lv);
+    const afford = Object.keys(cost).every(k => (G.store[k] || 0) >= cost[k]);
+    const ok = !maxed && reqOk && afford;
+    const costStr = Object.keys(cost).map(k =>
+      `<span style="color:${(G.store[k] || 0) >= cost[k] ? '#c9a227' : '#7a5a55'}">${ITEMS[k].name} ${G.store[k] || 0}/${cost[k]}</span>`
+    ).join('　');
+    return `<div class="card ${ok ? '' : 'locked'}" onclick="${ok ? `buildIt('${b.id}')` : ''}">
+      <h3>${b.name}<span class="lv">Lv ${lv}/${b.max}</span></h3>
+      <div class="d">${b.desc}</div>
+      <div class="cost">${maxed ? '<span style="color:#5fbf7f">已满级</span>' : costStr}</div>
+      ${b.req && !reqOk ? `<div class="tagline" style="color:#7a5a55">需要 ${b.req} 入队</div>` : ''}
+    </div>`;
+  }).join('');
+}
+function buildIt(id) {
+  const b = BUILDINGS.find(x => x.id === id);
+  if (!b) return;
+  const lv = G.build[b.id] || 0;
+  if (lv >= b.max) return;
+  if (b.req && !G.npcs.includes(b.req)) return;
+  const cost = costOf(b, lv);
+  for (const k in cost) if ((G.store[k] || 0) < cost[k]) return;
+  for (const k in cost) { G.store[k] -= cost[k]; if (G.store[k] <= 0) delete G.store[k]; }
+  G.build[b.id] = lv + 1;
+  const s = stats();
+  G.hp = Math.min(s.maxHp, G.hp + 20);
+  SFX.levelup();
+  toast('已建造 ' + b.name + ' Lv' + (lv + 1), '#5fbf7f');
+  refreshCamp();
+}
+function refreshCamp() {
+  const el = document.getElementById('buildGrid');
+  if (el) el.innerHTML = buildCards();
+  const st = document.getElementById('storeList');
+  if (st) st.innerHTML = storeList();
+}
+function storeList() {
+  const ids = Object.keys(G.store).filter(i => G.store[i] > 0);
+  if (!ids.length) return '<div class="empty">仓库是空的</div>';
+  return ids.map(id => '<div class="irow"><span class="n">' + ITEMS[id].name +
+    '</span><span style="color:#c9a227">×' + G.store[id] + '</span></div>').join('');
+}
+
+function showDebrief() {
+  G.screen = 'debrief';
+  const r = R.result, d = R.def;
+  const o = objProgress();
+  const movedIds = Object.keys(r.moved).filter(i => r.moved[i] > 0);
+  const lostIds = Object.keys(r.lost).filter(i => r.lost[i] > 0);
+
+  showUI(`<div class="screen">
+    <h2 class="sec">${d.n}　${d.name}</h2>
+    <h1 class="title" style="font-size:44px;color:${r.success ? '#5fbf7f' : '#c0392b'}">
+      ${r.success ? '撤离成功' : '任务失败'}<small>${r.success ? '你和物资都回来了' : '你没能走出来'}</small></h1>
+    <div class="rule" style="background:${r.success ? '#3f9f63' : '#c0392b'}"></div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 44px">
+      <div>
+        <div class="kv"><span>击杀</span><b>${R.kills}</b></div>
+        <div class="kv"><span>感染状态</span><b class="${G.infected > 0 ? 'neg' : 'pos'}">${G.infected > 0 ? '未解除' : '正常'}</b></div>
+        <div class="kv"><span>关卡目标</span><b>${r.objTxt || o.txt}</b></div>
+      </div>
+      <div>
+        <div class="kv"><span>等级</span><b>Lv ${G.lvl}</b></div>
+        <div class="kv"><span>经验</span><b>${G.xp} / ${xpNeed(G.lvl)}</b></div>
+        <div class="kv"><span>累计获救</span><b>${G.totalSaved} 人</b></div>
+      </div>
+    </div>
+
+    <h2 class="sec">物资</h2>
+    <div class="log">
+      ${movedIds.length ? '<span class="hi">入库：</span><span class="y">' + movedIds.map(i => ITEMS[i].name + '×' + r.moved[i]).join('、') + '</span><br>' : ''}
+      ${lostIds.length ? '<span class="hi">遗失：</span><span class="r">' + lostIds.map(i => ITEMS[i].name + '×' + r.lost[i]).join('、') + '</span><br>' : ''}
+      ${!movedIds.length && !lostIds.length ? '<span class="hi">这次什么都没有带回来。</span>' : ''}
+      ${r.success && R.npcs.filter(n => n.following).length
+      ? '<span class="g">' + R.npcs.filter(n => n.following).map(n => '已接应 ' + n.data.name + '（' + n.data.title + '）').join('、') + '</span>'
+      : ''}
+    </div>
+
+    ${G.pendingPerks ? '<div class="hint" style="color:#c9a227">你有 ' + G.pendingPerks + ' 次升级待选择。</div>' : ''}
+
+    <h2 class="sec">基地仓库</h2>
+    <div style="max-width:420px">${storeList()}</div>
+
+    ${G.buildAllowed ? `<h2 class="sec">营地建造</h2>
+    <div class="cards" id="buildGrid">${buildCards()}</div>
+    <div class="tagline">资源类物资（废料／电子元件／建材／口粮／净水）撤离后自动入库，不计负重。
+    弹药与医疗品留在背包里，下一关继续用，但占负重。</div>` :
+      `<h2 class="sec">安全屋</h2>
+    <p class="sub">这里只有一张床、一壶水和一盏灯。没有工坊，修不了枪，也加固不了围墙——<br>
+    想动这些，得先活着回到 1-3 与 1-6 的检查点。</p>`}
+
+    <div style="margin-top:36px">
+      ${r.success
+      ? (LEVELS[G.levelIdx + 1]
+        ? `<button class="btn pri" onclick="nextLevel()">进入 ${LEVELS[G.levelIdx + 1].n}　${LEVELS[G.levelIdx + 1].name}</button>`
+        : `<button class="btn pri" onclick="showChapterEnd()">查看章节结算</button>`)
+      : `<button class="btn pri" onclick="retryLevel()">重试 ${d.n}　${d.name}</button>`}
+      <button class="btn" onclick="startRun()">重新开始</button>
+    </div>
+  </div>`);
+}
+function nextLevel() {
+  if (G.pendingPerks > 0) { G.afterPerk = 'level'; showPerkScreen(); return; }
+  beginLevel(G.levelIdx + 1);
+}
+function retryLevel() {
+  G.pendingPerks = 0; G.afterPerk = null; G.infected = 0;
+  G.hp = Math.max(1, Math.round(stats().maxHp * 0.6));
+  beginLevel(G.levelIdx);
+}
+function showChapterEnd() {
+  G.screen = 'end';
+  const rescued = G.npcs.slice();
+  showUI(`<div class="screen">
+    <h2 class="sec">第一章　锈城</h2>
+    <h1 class="title" style="font-size:52px">章节完成<small>400 天后的第一份答卷</small></h1>
+    <div class="rule"></div>
+    <p class="sub">第 400 天的夜里，残响基地的围墙后面第一次有了灯光。<br>
+    你们带回来的不只是建材和弹药——你们带回来了医生、工程师，和继续活下去的理由。<br><br>
+    但广场上那个撞楼的东西，只是第一个。它身上的骨密度异常增生，意味着
+    <b style="color:#e6e2d8">有更多宿主正在往同一个方向变异</b>。<br>
+    而它倒下前，一直在往西北方向看。</p>
+    <h2 class="sec">战绩</h2>
+    <div class="kv"><span>击杀总数</span><b>${G.totalKills}</b></div>
+    <div class="kv"><span>获救人员</span><b class="pos">${G.totalSaved} 人</b></div>
+    <div class="kv"><span>最终等级</span><b>Lv ${G.lvl}</b></div>
+    <div class="kv"><span>天赋</span><b>${G.perks.length ? G.perks.map(id => PERKS.find(p => p.id === id).name).join('、') : '无'}</b></div>
+    <div class="kv"><span>基地设施</span><b>${Object.keys(G.build).length ? Object.keys(G.build).map(k => BUILDINGS.find(b => b.id === k).name + ' Lv' + G.build[k]).join('、') : '无'}</b></div>
+    <div class="kv"><span>入队成员</span><b>${rescued.length ? rescued.join('、') : '无'}</b></div>
+    <div class="hint">第二章「黑水港」待开发：集装箱码头、远洋油轮、冷库，以及——
+    一整个会放电的港口。文档位置见 <b>docs/残响_GDD_v0.1.md</b>。</div>
+    <div style="margin-top:30px"><button class="btn pri" onclick="startRun()">再来一次</button></div>
+  </div>`);
+}
+
+/* ============================================================
+   流程
+   ============================================================ */
+function startRun() {
+  G.levelIdx = 0;
+  G.hp = 100; G.xp = 0; G.lvl = 1; G.perks = [];
+  G.inv = { ammo9: 60, shell: 0, medkit: 1, serum: 0 };
+  G.unlocked = { crowbar: true, pistol: true, shotgun: false };
+  G.mag = { pistol: 12, shotgun: 0 };
+  G.slot = 1;
+  G.build = {}; G.npcs = []; G.infected = 0; G.pendingPerks = 0; G.afterPerk = null;
+  G.store = {}; G.paused = false; G.buildAllowed = false; G.hitMark = 0; G.dmgDirT = 0;
+  G.totalKills = 0; G.totalLoot = 0; G.totalSaved = 0;
+  G.hp = stats().maxHp;
+  beginLevel(0);
+}
+function beginLevel(idx) {
+  startLevel(idx);
+  G.afterPerk = null;
+  if (idx >= 4 && !G.unlocked.shotgun) {
+    G.unlocked.shotgun = true;
+    G.mag.shotgun = 6;
+    G.inv.shell = (G.inv.shell || 0) + 12;
+    toast('缴获：霰弹枪 M870（按 3 切换）', '#c9a227');
+  }
+  G.screen = 'play';
+  G.paused = false;
+  G.hitMark = 0; G.dmgDirT = 0;
+  hideUI();
+  invEl.classList.remove('on');
+  clearPressed();
+  updateInvUI();
+}
+function endLevel(success) {
+  if (!R || R.over) return;
+  R.over = true;
+  G.paused = false;
+  const objTxt = objProgress().txt;
+  G.store = G.store || {};
+  G.buildAllowed = false;
+  const moved = {}, lost = {};
+  if (success) {
+    for (const id in G.inv) {
+      if (ITEMS[id].kind !== 'res') continue;
+      G.store[id] = (G.store[id] || 0) + G.inv[id];
+      moved[id] = G.inv[id];
+      delete G.inv[id];
+    }
+    G.infected = 0;
+    gainXP(R.def.obj.type === 'boss' ? 320 : 180);
+    for (const n of R.npcs) {
+      if (!n.following) continue;
+      if (!G.npcs.includes(n.key)) G.npcs.push(n.key);
+      G.totalSaved++;
+      gainXP(220);
+    }
+    let kg = 0;
+    for (const id in moved) kg += ITEMS[id].w * moved[id];
+    G.totalLoot += Math.round(kg);
+    G.buildAllowed = (G.levelIdx === 2 || G.levelIdx === 5);
+    G.hp = Math.min(stats().maxHp, G.hp + stats().maxHp * 0.30 + 30 * (G.build.green || 0));
+    SFX.extract();
+  } else {
+    for (const id in G.inv) { if (ITEMS[id].kind === 'res') { lost[id] = G.inv[id]; delete G.inv[id]; } }
+    G.hp = Math.max(1, Math.round(stats().maxHp * 0.6));
+    G.infected = 0;
+    SFX.boom();
+  }
+  R.result = { success, moved, lost, objTxt };
+  G.screen = 'debrief';
+  G.afterPerk = 'debrief';
+  updateInvUI();
+  setTimeout(() => { if (G.pendingPerks > 0) showPerkScreen(); else showDebrief(); }, 520);
+}
+
+/* ============================================================
+   主循环
+   ============================================================ */
+let last = performance.now(), toastTick = 0;
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+
+  /* 画布尺寸自适应：不依赖 resize 事件，避免嵌入/无头环境里尺寸对不上 */
+  if (window.innerWidth !== VW || window.innerHeight !== VH) resize();
+
+  if (G.screen === 'play' && R && !R.over) {
+    if (consume('tab')) toggleInv();
+    if (consume('escape')) {
+      if (invEl.classList.contains('on')) toggleInv();
+      else G.paused = !G.paused;
+    }
+    if (consume('m')) { G.muted = !G.muted; toast('音效：' + (G.muted ? '关' : '开'), '#8d8578'); }
+    if (!G.paused) {
+    R.time += dt;
+    R.hitFlash = Math.max(0, R.hitFlash - dt);
+    R.shakeT = Math.max(0, R.shakeT - dt);
+    updatePlayer(dt);
+    updateZombies(dt);
+    updateHumans(dt);
+    updateNpcs(dt);
+    updateBullets(dt);
+    updateClouds(dt);
+    updateItems(dt);
+    updateParticles(dt);
+    updateSpawns(dt);
+    updateInfection(dt);
+    R.hitMark = Math.max(0, (R.hitMark || 0) - dt);
+    R.dmgDirT = Math.max(0, (R.dmgDirT || 0) - dt);
+    }
+  }
+
+  for (const t of toasts) t.t += dt;
+  const before = toasts.length;
+  toasts = toasts.filter(t => t.t < t.life);
+  toastTick += dt;
+  if (toastTick > 0.14 || toasts.length !== before) { toastTick = 0; renderToasts(); }
+
+  if (R && R.grid && (G.screen === 'play' || G.screen === 'perk' || G.screen === 'debrief' || G.screen === 'end')) {
+    render();
+  }
+  requestAnimationFrame(frame);
+}
+
+resize();
+showTitle();
+requestAnimationFrame(frame);
+
+</script><!--pnid:ysmUNhkyIpCoy6kAf0YO4W-->
+</body><!--pnid:rtzBiOUhtZyKkqKzSeGLjd-->
+</html><!--pnid:2TbiyFsHxuH5G1MJPFcJQp-->
